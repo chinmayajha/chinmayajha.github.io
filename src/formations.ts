@@ -24,7 +24,7 @@ export interface Formation {
 
 export const TILE_COUNT = 2600;
 
-export const heroRows = ['WORK', 'STUDY', 'TESTS', 'MODEL', 'FIXES'] as const;
+export const heroRows = ['OPTICS', 'MODEL', 'DRIVER', 'FIXES', 'WORK'] as const;
 const heroInks: Ink[] = ['sky', 'rose', 'white', 'marigold', 'mist'];
 
 const cell = (x: number, y: number, ink: Ink, extra: Partial<Cell> = {}): Cell => ({
@@ -107,7 +107,7 @@ const phone = device({
       const y = 8 + i * 9;
       const active = i === current;
       const pressed = active && phase > 0.55 && phase < 0.72;
-      s.rect(1, y, 24, 8, heroInks[i], active ? press(phase) : 0);
+      s.rect(0, y, 26, 8, heroInks[i], active ? press(phase) : 0);
       s.text(label, 1 + Math.ceil((24 - label.length * 4 + 1) / 2), y + 2, pressed ? 'signal' : 'ink');
       if (active && phase > 0.22 && phase < 0.9) s.ring(0, y - 1, 26, 10, 'signal', 1.6);
     });
@@ -318,161 +318,6 @@ const bluetooth: Formation = (() => {
     },
   };
 })();
-
-const ways = ['XPATH', 'TEXT', 'OCR', 'IMAGE', 'AI'];
-const fallbacks: Formation = (() => {
-  const plate = new Pixels(30, 9);
-  const cells: Cell[] = ways.flatMap((_, n) => Array.from({ length: plate.w * plate.h }, (_, i) =>
-    cell((i % plate.w) - 24 + n * 4.6, 24 - n * 10.4 - Math.floor(i / plate.w), 'white', { z: -2 + n * 1.5, d: 2, tag: n })));
-  return {
-    cells,
-    size: [52, 56],
-    tilt: [0.12, -0.44],
-    button: [-8, 20],
-    live(t, paint) {
-      const run = Math.floor(t / 4) % ways.length;
-      const tried = ((t % 4) / 4) * (run + 2.4);
-      ways.forEach((label, n) => {
-        const hit = n === run && tried > n + 0.7;
-        const missed = n < run && tried > n + 0.7;
-        const trying = !hit && !missed && Math.floor(tried) === n && n <= run;
-        const lift = hit ? 3 : missed ? -1.2 : trying ? 1.4 : 0;
-        plate.clear(hit ? 'marigold' : missed ? 'slate' : 'white');
-        plate.lift.fill(lift);
-        plate.text(label, Math.ceil((plate.w - label.length * 4 + 1) / 2), 2, 'ink');
-        if (trying) plate.ring(0, 0, plate.w, plate.h, 'signal', lift + 0.6);
-        const base = n * plate.ink.length;
-        for (let i = 0; i < plate.ink.length; i++) paint(base + i, plate.ink[i], plate.lift[i]);
-      });
-    },
-  };
-})();
-
-const suiteSteps: [string, number, Ink][] = [['OPEN', 17, 'sky'], ['TAP', 12, 'rose'], ['TYPE', 20, 'marigold'], ['TAP', 9, 'rose'], ['CHECK', 15, 'sky']];
-const suite = device({
-  w: 56, h: 44, bezel: 1, radius: 2, body: 'mist', depth: 1.4, tilt: [0.12, -0.42], button: [-10, 10],
-  draw(s, t) {
-    const cycle = t % 11;
-    s.clear('white');
-    s.rect(0, 0, 54, 5, 'ink');
-    s.rect(2, 2, 12, 1, 'mist');
-    s.rect(28, 2, 16, 1, 'mist');
-    suiteSteps.forEach(([keyword, width, ink], i) => {
-      const y = 6 + i * 7.2;
-      const row = Math.round(y);
-      const written = (cycle - 0.4 - i * 0.95) / 0.95;
-      const replayed = cycle > 6.4 + i * 0.5;
-      const writing = written > 0 && written < 1;
-      if (replayed) s.rect(0, row, 54, 7, 'leaf', 0.9);
-      if (written > 0) {
-        s.text(keyword.slice(0, Math.ceil(written * 9)), 2, row + 1, replayed ? 'white' : 'ink');
-        s.rect(27, row + 2, Math.min(width, Math.floor(Math.max(0, written - 0.45) * 44)), 3, replayed ? 'white' : ink);
-      }
-      if (writing) s.ring(0, row, 54, 7, 'signal', 1.2);
-    });
-  },
-});
-
-const pair: Formation = (() => {
-  const w = 23;
-  const h = 43;
-  const screens = [new Pixels(w - 2, h - 2), new Pixels(w - 2, h - 2)];
-  const cells: Cell[] = [];
-  const source: number[] = [];
-  screens.forEach((screen, n) => {
-    for (let row = 0; row < h; row++) {
-      for (let col = 0; col < w; col++) {
-        if (!insideRounded(col, row, w, h, 4)) continue;
-        const edge = row === 0 || col === 0 || row === h - 1 || col === w - 1;
-        cells.push(cell(col - 28 + n * 34, 21 - row + (n ? -4 : 4), n ? 'ink' : 'white', { z: n * 3 - 2.4, d: edge ? 3.4 : 2.4 }));
-        source.push(edge ? -1 : (row - 1) * screen.w + col - 1);
-      }
-    }
-  });
-  const perPhone = source.length / 2;
-  return {
-    cells,
-    size: [60, 53],
-    tilt: [0.12, -0.38],
-    button: [-16, -6],
-    live(t, paint) {
-      const cycle = t % 7;
-      const [rider, driver] = screens;
-      rider.clear('sky');
-      rider.rect(2, 3, 17, 12, 'white');
-      rider.rect(4, 6, 6, 6, 'marigold');
-      rider.rect(2, 19, 17, 7, 'ink');
-      rider.text('4821', 3, 20, 'marigold');
-      if (cycle > 0.7 && cycle < 2.6) rider.ring(1, 18, 19, 9, 'signal', 1.5);
-      rider.rect(2, 31, 17, 6, 'white');
-      driver.clear('navy');
-      const typed = Math.max(0, Math.min(4, Math.floor((cycle - 2.4) / 0.4)));
-      driver.rect(2, 7, 17, 7, 'white');
-      driver.text('4821'.slice(0, typed), 3, 8, 'ink');
-      const going = cycle > 5;
-      const down = cycle > 4.7 && cycle < 5;
-      driver.rect(2, 22, 17, 9, going ? 'leaf' : 'marigold', down ? -1 : 0);
-      driver.text('GO', 7, 24, going ? 'white' : 'ink');
-      if (cycle > 4.2 && cycle < 5.3) driver.ring(1, 21, 19, 11, 'signal', 1.5);
-      for (let i = 0; i < source.length; i++) {
-        const screen = screens[i < perPhone ? 0 : 1];
-        if (source[i] >= 0) paint(i, screen.ink[source[i]], screen.lift[source[i]]);
-      }
-    },
-  };
-})();
-
-const SOUND_W = 65;
-const SOUND_H = 38;
-const SOUND_TURN = 2.6;
-const sound: Formation = {
-  cells: Array.from({ length: SOUND_W * SOUND_H }, (_, i) =>
-    cell((i % SOUND_W) - (SOUND_W - 1) / 2, (SOUND_H - 1) / 2 - Math.floor(i / SOUND_W), 'navy', { z: -5, d: 5 })),
-  size: [SOUND_W, SOUND_H + 8],
-  tilt: [-0.62, -0.36],
-  button: [-32, 0],
-  live(t, paint) {
-    const turn = Math.floor((t + SOUND_TURN) / SOUND_TURN);
-    for (let i = 0; i < SOUND_W * SOUND_H; i++) {
-      const col = i % SOUND_W;
-      const y = Math.floor(i / SOUND_W) - (SOUND_H - 1) / 2;
-      let height = 0;
-      let voice: Ink = 'sky';
-      for (const n of [turn - 1, turn]) {
-        const speaking = n % 2 === 0;
-        const x = speaking ? SOUND_W - 1 - col : col;
-        const age = (t + SOUND_TURN - n * SOUND_TURN) * 30 - x;
-        if (age < 0) continue;
-        const swell = Math.exp(-age / 34) * Math.exp(-(y * y) / (30 + x * 3));
-        const wave = swell * (0.55 + 0.45 * Math.sin(age * 0.46)) * 13;
-        if (wave > height) [height, voice] = [wave, speaking ? 'rose' : 'sky'];
-      }
-      paint(i, inkIndex[height > 5.6 ? 'white' : height > 1.3 ? voice : 'navy'], height);
-    }
-  },
-};
-
-const popup = device({
-  w: 58, h: 42, bezel: 1, radius: 2, body: 'white', depth: 1.4, tilt: [0.14, -0.42], button: [14, 8],
-  draw(s, t) {
-    const phase = (t / 4.4) % 1;
-    s.clear('sky');
-    s.rect(0, 0, 56, 6, 'ink');
-    s.rect(3, 2, 16, 2, 'mist');
-    for (let i = 0; i < 6; i++) {
-      s.rect(3 + (i % 3) * 18, 9 + Math.floor(i / 3) * 15, 14, 12, (['rose', 'white', 'marigold', 'white', 'teal', 'white'] as Ink[])[i]);
-    }
-    if (phase < 0.12 || phase > 0.7) return;
-    const down = phase > 0.58;
-    s.rect(9, 9, 38, 24, 'white', 4.5);
-    s.rect(12, 13, 20, 3, 'ink', 4.5);
-    s.rect(12, 19, 26, 2, 'mist', 4.5);
-    s.rect(12, 23, 22, 2, 'mist', 4.5);
-    s.rect(37, 10, 9, 7, down ? 'signal' : 'mist', down ? 3.4 : 5);
-    s.text('X', 40, 11, 'ink');
-    if (phase > 0.34) s.ring(36, 9, 11, 9, 'signal', 6);
-  },
-});
 
 const layered: Formation = (() => {
   const w = 58;
@@ -730,7 +575,7 @@ const pointer: Formation = (() => {
 })();
 
 export const formations = {
-  phone, testPhone, browser, desktop, television, terminal, bluetooth, fallbacks, suite, pair, sound, popup, layered, keyboard, healing, fixes, career, curve, pointer,
+  phone, testPhone, browser, desktop, television, terminal, bluetooth, layered, keyboard, healing, fixes, career, curve, pointer,
 } satisfies Record<string, Formation>;
 
 export type FormationName = keyof typeof formations;

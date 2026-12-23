@@ -159,7 +159,7 @@ slider.addEventListener('input', () => {
 });
 
 const heroTargets: Record<(typeof heroRows)[number], string> = {
-  WORK: '#work', STUDY: '#economics', TESTS: '#optics', MODEL: '#model', FIXES: '#fixes',
+  OPTICS: '#optics', MODEL: '#model', DRIVER: '#drivers', FIXES: '#fixes', WORK: '#work',
 };
 
 function press(tag: number) {

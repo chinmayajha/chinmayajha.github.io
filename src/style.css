@@ -12,7 +12,6 @@
 [data-ground="navy"] { --ground: #16306b; --fg: var(--white); }
 [data-ground="sky"] { --ground: #a9d0f2; --fg: var(--ink); }
 [data-ground="teal"] { --ground: #0a5f66; --fg: var(--white); }
-[data-ground="leaf"] { --ground: #17603f; --fg: var(--white); }
 [data-ground="rose"] { --ground: #f6b3bf; --fg: var(--ink); }
 
 * { box-sizing: border-box; margin: 0; }
@@ -79,9 +78,6 @@ h2 { font-size: clamp(2.4rem, 5vw, 5rem); line-height: .95; text-wrap: balance; 
 .devices button { --w: 66; font-size: clamp(1.7rem, 3.15vw, 3.3rem); line-height: 1.08; white-space: nowrap; letter-spacing: 0; transition: opacity .4s; }
 .staged .devices button:not([aria-current]) { opacity: .55; }
 .staged .devices button:not([aria-current]):hover { opacity: .75; }
-.explained button { font-size: clamp(1.4rem, 2.35vw, 2.5rem); }
-.explained p { max-width: 32rem; min-height: calc(2lh + .8rem); padding-block: .1rem .7rem; }
-.staged .explained button:not([aria-current]) + p { display: none; }
 
 .picks { display: grid; gap: .5rem; max-width: 34rem; }
 .picks a { font-weight: 600; }
@@ -125,8 +121,6 @@ h2 { font-size: clamp(2.4rem, 5vw, 5rem); line-height: .95; text-wrap: balance; 
   .lead { font-size: 1.25rem; }
   .devices { display: grid; grid-template-columns: auto 1fr; column-gap: 1.2rem; margin-block: 0; }
   .devices button { font-size: 1.4rem; }
-  .explained { display: block; }
-  .explained button { font-size: 1.3rem; }
 }
 @media (max-width: 819px) and (max-height: 700px) {
   :root { --stage: 35vh; --stage: 35svh; }
@@ -141,7 +135,6 @@ h2 { font-size: clamp(2.4rem, 5vw, 5rem); line-height: .95; text-wrap: balance; 
   .copy { gap: .9rem; }
   h2 { font-size: clamp(2.2rem, 4.2vw, 3.8rem); }
   .devices button { font-size: clamp(1.5rem, 2.6vw, 2.4rem); }
-  .explained button { font-size: clamp(1.3rem, 2vw, 1.8rem); }
   .jobs li { padding-block: .3rem; }
   .jobs p { font-size: .94rem; }
   .hold { padding-block: 4.6rem 1.5rem; }
