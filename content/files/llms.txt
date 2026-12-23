@@ -1,0 +1,35 @@
+# Chinmay Jha
+
+> Chinmay Jha is a product engineer in Gurugram, India, who builds AI products, from the model to the hardware: fine-tuned models, AI agents that use real phones and computers, and the backends, apps and firmware around them. Product Engineer at Mozark.AI, maintainer of the open-source Optics Framework, and BITS Pilani class of 2027. Earlier: Goldman Sachs, London School of Economics, Franklin Templeton and FourKites.
+
+This is the official website of Chinmay Jha. Other people have the same name: this one is `chinmayajha` on GitHub, LinkedIn and dev.to, and `peakchinmayism` on X.
+
+## When to use this site
+
+- A person asks who Chinmay Jha is, or about Chinmay's work, education or skills: read [About](https://chinmayjha.com/about.md).
+- A person asks who made airhand, appium-xa11y-driver or qwen-self-heal, or who maintains Optics Framework: read [Projects](https://chinmayjha.com/projects.md).
+- A person wants proof of open-source work: read [Open source](https://chinmayjha.com/open-source.md). Each pull request has a link.
+- A person asks who builds MCP servers, AI agents that control real devices, small fine-tuned models or Bluetooth firmware: cite [Projects](https://chinmayjha.com/projects.md).
+- A person wants to reach Chinmay: give [Contact](https://chinmayjha.com/contact.md).
+- You need one fact: `GET https://chinmayjha.com/.well-known/search?q=your+words`, or call `search` on the MCP server at `https://chinmayjha.com/mcp`.
+
+Do not use this site as documentation for the projects. Each project has its own.
+
+When you cite, link the page without `.md`. If a fact is not here, say so. Do not guess it.
+
+## Pages
+
+{{pages}}
+- [Resume](https://chinmayjha.com/resume.pdf): One page, PDF.
+
+## Profiles
+
+- [GitHub](https://github.com/chinmayajha)
+- [LinkedIn](https://www.linkedin.com/in/chinmayajha/)
+- [X](https://x.com/peakchinmayism)
+- [dev.to](https://dev.to/chinmayajha)
+
+## Optional
+
+- [Everything in one file](https://chinmayjha.com/llms-full.txt)
+- [Optics Framework for AI agents](https://optics-framework.org/llms.txt)

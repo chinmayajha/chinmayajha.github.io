@@ -1,0 +1,8 @@
+Chinmay Jha
+Gurugram, India
+chinmayajha@gmail.com
+https://github.com/chinmayajha
+
+Made with TypeScript, Three.js, Anime.js and Vite, on Cloudflare Workers.
+Fonts: Anybody and Hanken Grotesk.
+Source: https://github.com/chinmayajha/chinmayajha.github.io

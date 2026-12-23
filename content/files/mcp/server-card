@@ -1,0 +1,11 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "com.chinmayjha/profile",
+  "version": "1.0.0",
+  "title": "Chinmay Jha",
+  "description": "Search and read the work, projects and open-source pull requests of Chinmay Jha.",
+  "websiteUrl": "https://chinmayjha.com/agents",
+  "repository": { "url": "https://github.com/chinmayajha/chinmayajha.github.io", "source": "github" },
+  "icons": [{ "src": "https://chinmayjha.com/favicon.svg", "mimeType": "image/svg+xml", "sizes": ["any"] }],
+  "remotes": [{ "type": "streamable-http", "url": "https://chinmayjha.com/mcp" }]
+}

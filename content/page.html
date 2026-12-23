@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+{{head}}
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:image" content="https://chinmayjha.com/share.jpg">
+  <meta name="theme-color" content="#ffb61e">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <style>
+    @font-face { font-family: Display; src: url({{displayFont}}) format("woff2"); font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; }
+    @font-face { font-family: Body; src: url({{bodyFont}}) format("woff2"); font-weight: 100 900; font-display: swap; }
+    * { box-sizing: border-box; margin: 0; }
+    body { background: #ffb61e; color: #0e1f47; font: 400 1.125rem/1.55 Body, "Helvetica Neue", Arial, sans-serif; padding: 1.1rem clamp(1.25rem, 5vw, 5.5rem) 4rem; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration-thickness: .1em; text-underline-offset: .22em; }
+    a:hover { text-decoration-thickness: .2em; }
+    :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+    header, nav, footer { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; }
+    header { justify-content: space-between; }
+    header a { text-decoration: none; font-weight: 600; }
+    nav a { border-bottom: 3px solid transparent; }
+    nav a:hover, nav a[aria-current] { border-color: currentColor; }
+    @media (max-width: 480px) { nav { gap: .4rem 1rem; } }
+    main { max-width: 46rem; margin-block: clamp(3rem, 9vw, 6rem) 4rem; overflow-wrap: break-word; }
+    h1, h2 { font-family: Display, "Arial Black", sans-serif; font-weight: 800; font-stretch: 104%; line-height: 1.05; text-wrap: balance; }
+    h1 { font-size: clamp(2.3rem, 6vw, 4rem); margin-bottom: 2rem; }
+    h2 { font-size: 1.6rem; margin: 2.75rem 0 1rem; }
+    p, ul, pre, table { margin-bottom: 1rem; }
+    ul { padding-left: 1.2rem; }
+    li + li { margin-top: .35rem; }
+    table { border-collapse: collapse; width: 100%; }
+    td, th { text-align: left; vertical-align: top; padding: .55rem 1.5rem .55rem 0; border-top: 1px solid #0e1f4740; }
+    td:first-child { font-weight: 600; }
+    thead:not(:has(th:not(:empty))) { display: none; }
+    code { font: .9em ui-monospace, Menlo, Consolas, monospace; }
+    pre { background: #0e1f47; color: #f7f9fd; padding: 1rem 1.2rem; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/">Chinmay Jha</a>
+    <nav aria-label="Pages">{{nav}}</nav>
+  </header>
+  <main>
+    <h1>{{title}}</h1>
+{{body}}
+  </main>
+  <footer>
+    <a href="/privacy">Privacy</a>
+    <a href="/agents">For AI agents</a>
+  </footer>
+</body>
+</html>

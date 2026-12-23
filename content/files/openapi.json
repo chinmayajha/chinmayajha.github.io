@@ -1,0 +1,68 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Chinmay Jha website search",
+    "version": "1.0.0",
+    "description": "Search the public pages about Chinmay Jha. Read-only, no key.",
+    "contact": { "name": "Chinmay Jha", "url": "https://chinmayjha.com/contact", "email": "chinmayajha@gmail.com" }
+  },
+  "servers": [{ "url": "https://chinmayjha.com" }],
+  "externalDocs": { "url": "https://chinmayjha.com/agents" },
+  "paths": {
+    "/.well-known/search": {
+      "get": {
+        "operationId": "search",
+        "summary": "Find the sections that match some words",
+        "parameters": [
+          { "name": "q", "in": "query", "required": true, "description": "Words to look for", "schema": { "type": "string", "maxLength": 200 }, "example": "mcp server" }
+        ],
+        "responses": {
+          "200": {
+            "description": "The best matching sections",
+            "content": {
+              "text/markdown": { "schema": { "type": "string" } },
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["results"],
+                  "properties": { "results": { "type": "array", "items": { "$ref": "#/components/schemas/Result" } } }
+                }
+              }
+            }
+          },
+          "400": { "description": "The query is missing", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } },
+          "429": {
+            "description": "Too many requests",
+            "headers": { "Retry-After": { "schema": { "type": "integer" } } },
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Result": {
+        "type": "object",
+        "required": ["id", "title", "url", "text"],
+        "properties": {
+          "id": { "type": "string", "description": "The page, for the fetch tool of the MCP server" },
+          "title": { "type": "string" },
+          "url": { "type": "string", "format": "uri" },
+          "text": { "type": "string", "description": "Markdown" }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": ["error"],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": ["code", "message", "help"],
+            "properties": { "code": { "type": "string" }, "message": { "type": "string" }, "help": { "type": "string", "format": "uri" } }
+          }
+        }
+      }
+    }
+  }
+}

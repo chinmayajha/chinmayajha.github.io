@@ -8,6 +8,7 @@ import {
 } from './formations';
 import { Stage, type Region } from './stage';
 import { startTracking, track, trackChapter } from './track';
+import { offerTools } from './tools';
 
 const $ = <T extends Element = HTMLElement>(selector: string, root: ParentNode = document) => root.querySelector<T>(selector)!;
 const $$ = <T extends Element = HTMLElement>(selector: string, root: ParentNode = document) => [...root.querySelectorAll<T>(selector)];
@@ -255,3 +256,4 @@ narrow.addEventListener('change', follow);
 document.fonts.ready.then(follow);
 follow();
 startTracking();
+offerTools();

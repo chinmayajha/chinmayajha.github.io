@@ -18,15 +18,86 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Chinmay Jha",
-    "url": "https://chinmayjha.com/",
-    "jobTitle": "Product Engineer",
-    "worksFor": { "@type": "Organization", "name": "Mozark.AI" },
-    "affiliation": { "@type": "CollegeOrUniversity", "name": "BITS Pilani" },
-    "sameAs": ["https://github.com/chinmayajha", "https://www.linkedin.com/in/chinmayajha/", "https://x.com/peakchinmayism", "https://dev.to/chinmayajha"]
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://chinmayjha.com/#website",
+        "url": "https://chinmayjha.com/",
+        "name": "Chinmay Jha",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://chinmayjha.com/#person" }
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "https://chinmayjha.com/",
+        "url": "https://chinmayjha.com/",
+        "name": "Chinmay Jha, AI product engineer",
+        "isPartOf": { "@id": "https://chinmayjha.com/#website" },
+        "mainEntity": { "@id": "https://chinmayjha.com/#person" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://chinmayjha.com/#person",
+        "name": "Chinmay Jha",
+        "givenName": "Chinmay",
+        "familyName": "Jha",
+        "alternateName": ["chinmayajha", "peakchinmayism"],
+        "description": "Product engineer who builds AI products, from the model to the hardware. Works at Mozark.AI, maintains the open-source Optics Framework, and studies at BITS Pilani.",
+        "disambiguatingDescription": "The Chinmay Jha of Mozark.AI, Optics Framework and BITS Pilani; chinmayajha on GitHub and LinkedIn.",
+        "url": "https://chinmayjha.com/",
+        "image": "https://chinmayjha.com/share.jpg",
+        "email": "mailto:chinmayajha@gmail.com",
+        "jobTitle": "Product Engineer",
+        "worksFor": { "@type": "Organization", "name": "Mozark.AI" },
+        "affiliation": { "@type": "CollegeOrUniversity", "name": "BITS Pilani" },
+        "workLocation": { "@type": "Place", "name": "Gurugram, India" },
+        "knowsAbout": ["AI products", "LLM fine-tuning", "LangGraph agents", "MCP servers", "Optics Framework", "ESP32 firmware", "FastAPI", "TypeScript", "Kubernetes", "DuckDB"],
+        "sameAs": ["https://github.com/chinmayajha", "https://www.linkedin.com/in/chinmayajha/", "https://x.com/peakchinmayism", "https://dev.to/chinmayajha"]
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Optics Framework",
+        "description": "Open-source framework from Mozark with which AI agents and code tap, type and read in real apps.",
+        "url": "https://optics-framework.org/",
+        "codeRepository": "https://github.com/mozarkai/optics-framework",
+        "maintainer": { "@id": "https://chinmayjha.com/#person" }
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "qwen-self-heal",
+        "description": "A fine-tuned Qwen3.5-2B model that finds buttons again after an app changes.",
+        "url": "https://chinmayajha.github.io/qwen-self-heal/",
+        "codeRepository": "https://github.com/chinmayajha/qwen-self-heal",
+        "author": { "@id": "https://chinmayjha.com/#person" }
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "airhand",
+        "description": "Python library and ESP32 firmware that type and click on a phone, computer or TV over Bluetooth.",
+        "url": "https://pypi.org/project/airhand/",
+        "codeRepository": "https://github.com/chinmayajha/airhand",
+        "author": { "@id": "https://chinmayjha.com/#person" }
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "appium-xa11y-driver",
+        "description": "Appium driver that presses the real buttons in desktop apps on macOS, Linux and Windows.",
+        "url": "https://www.npmjs.com/package/appium-xa11y-driver",
+        "codeRepository": "https://github.com/chinmayajha/appium-xa11y-driver",
+        "author": { "@id": "https://chinmayjha.com/#person" }
+      }
+    ]
   }
   </script>
+  <link rel="alternate" type="text/markdown" href="https://chinmayjha.com/index.md">
+  <link rel="describedby" type="text/plain" href="https://chinmayjha.com/llms.txt">
+  <link rel="ai-catalog" href="https://chinmayjha.com/.well-known/ai-catalog.json">
+  <link rel="manifest" href="https://chinmayjha.com/manifest.json">
+  <link rel="apple-touch-icon" href="https://chinmayjha.com/apple-touch-icon.png">
+  <meta name="agent:instructions" content="Use this search address to find facts about Chinmay Jha with a few words. Results are in Markdown.">
+  <meta name="agent:endpoint" content="https://chinmayjha.com/.well-known/search?q={query}">
+  <meta name="agent:method" content="GET">
+  <meta name="agent:documentation" content="https://chinmayjha.com/agents">
   <link rel="canonical" href="https://chinmayjha.com/">
   <meta name="theme-color" content="#ffb61e">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
@@ -132,7 +203,7 @@
     <section class="chapter" id="fixes" data-nav="optics" data-form="fixes" data-ground="navy" data-side="right">
       <div class="hold"><div class="copy">
         <h2 data-width="92">{{pullCount}} merged pull requests</h2>
-        <p>The maintainers of {{projectCount}} open-source projects accepted them. Three examples:</p>
+        <p>The maintainers of <a href="https://chinmayjha.com/open-source">{{projectCount}} open-source projects</a> accepted them. Three examples:</p>
         <ul class="picks">
           <li><a href="https://github.com/xa11y/xa11y/pull/753">xa11y</a> typed the wrong letters on Linux with a French or German keyboard.</li>
           <li><a href="https://github.com/appium/appium-android/pull/44">Appium</a> could start the wrong Chromedriver on Android when Chrome and the system web view had different versions. The maintainers <a href="https://github.com/appium/appium-android/pull/44#issuecomment-7473625361">offered to pay for the fix</a>.</li>

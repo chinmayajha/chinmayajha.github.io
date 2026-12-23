@@ -1,3 +1,4 @@
+import { answerMcp, answerSearch, readFile, tooMany } from './agents';
 import { readClicks, readOverview, readVisit } from './read';
 
 export interface Env {
@@ -145,6 +146,20 @@ async function stats(request: Request, env: Env, url: URL) {
   return body ? Response.json(body, { headers: { 'cache-control': 'no-store' } }) : new Response(null, { status: 404 });
 }
 
+async function asked(request: Request) {
+  if (request.method !== 'POST') return '';
+  const { method, params } = await request.clone().json<{ method?: string; params?: { name?: string; arguments?: object } }>().catch(() => ({ method: '', params: undefined }));
+  return method === 'tools/call' ? `${params?.name} ${JSON.stringify(params?.arguments ?? {})}` : method ?? '';
+}
+
+async function answer(request: Request, env: Env, url: URL) {
+  if (url.pathname !== '/mcp' && url.pathname !== '/.well-known/search') return { response: await readFile(request, env, url), path: url.pathname };
+  const path = url.pathname === '/mcp' ? `/mcp ${await asked(request)}`.trim() : `${url.pathname}?q=${url.searchParams.get('q') ?? ''}`;
+  const caller = request.headers.get('cf-connecting-ip') ?? '';
+  if (!(await env.LIMIT.limit({ key: `agent ${caller}` })).success) return { response: tooMany(), path };
+  return { response: url.pathname === '/mcp' ? await answerMcp(request, env) : await answerSearch(request, env, url), path };
+}
+
 export default {
   async fetch(request, env, context) {
     const url = new URL(request.url);
@@ -160,9 +175,13 @@ export default {
       return Response.redirect(url.href, 301);
     }
     if (url.pathname.startsWith('/stats/')) return stats(request, env, url);
-    const response = await env.ASSETS.fetch(request);
+    if (url.hostname === 'www.chinmayjha.com') {
+      url.hostname = 'chinmayjha.com';
+      return Response.redirect(url.href, 301);
+    }
+    const { response, path } = await answer(request, env, url);
     if (url.pathname !== '/stats') {
-      context.waitUntil(logHit(request, env, url.pathname, response.status).catch((error) => console.error(error)));
+      context.waitUntil(logHit(request, env, path, response.status).catch((error) => console.error(error)));
     }
     return response;
   },

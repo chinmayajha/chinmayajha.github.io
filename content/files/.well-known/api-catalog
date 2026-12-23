@@ -1,0 +1,14 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://chinmayjha.com/.well-known/search",
+      "service-desc": [{ "href": "https://chinmayjha.com/openapi.json", "type": "application/vnd.oai.openapi+json;version=3.1" }],
+      "service-doc": [{ "href": "https://chinmayjha.com/agents", "type": "text/html" }]
+    },
+    {
+      "anchor": "https://chinmayjha.com/mcp",
+      "service-desc": [{ "href": "https://chinmayjha.com/mcp/server-card", "type": "application/mcp-server-card+json" }],
+      "service-doc": [{ "href": "https://chinmayjha.com/agents", "type": "text/html" }]
+    }
+  ]
+}

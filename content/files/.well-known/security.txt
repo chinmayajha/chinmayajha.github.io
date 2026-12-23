@@ -1,0 +1,4 @@
+Contact: mailto:chinmayajha@gmail.com
+Expires: {{expires}}
+Preferred-Languages: en
+Canonical: https://chinmayjha.com/.well-known/security.txt

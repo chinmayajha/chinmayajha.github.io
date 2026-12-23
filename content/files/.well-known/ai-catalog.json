@@ -1,0 +1,27 @@
+{
+  "specVersion": "0.9",
+  "host": { "displayName": "Chinmay Jha", "identifier": "https://chinmayjha.com/" },
+  "entries": [
+    {
+      "identifier": "urn:air:chinmayjha.com:profile:mcp",
+      "displayName": "Chinmay Jha MCP server",
+      "type": "application/mcp-server-card+json",
+      "url": "https://chinmayjha.com/mcp/server-card",
+      "representativeQueries": ["who is Chinmay Jha", "what has Chinmay Jha built", "which open-source projects merged pull requests by Chinmay Jha"]
+    },
+    {
+      "identifier": "urn:air:chinmayjha.com:profile:skill",
+      "displayName": "Answer questions about Chinmay Jha",
+      "type": "text/markdown",
+      "url": "https://chinmayjha.com/.well-known/agent-skills/chinmay-jha/SKILL.md",
+      "representativeQueries": ["tell me about Chinmay Jha from BITS Pilani", "who maintains Optics Framework"]
+    },
+    {
+      "identifier": "urn:air:chinmayjha.com:search:api",
+      "displayName": "Search chinmayjha.com",
+      "type": "application/vnd.oai.openapi+json",
+      "url": "https://chinmayjha.com/openapi.json",
+      "representativeQueries": ["search the website of Chinmay Jha", "find a project by Chinmay Jha"]
+    }
+  ]
+}
