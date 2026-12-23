@@ -7,6 +7,7 @@ import {
   activeJob, activeLayer, aversion, heroRows, keyAt, pulls, selection, shapeCurve, typeKey, typing, type FormationName,
 } from './formations';
 import { Stage, type Region } from './stage';
+import { startTracking, track, trackChapter } from './track';
 
 const $ = <T extends Element = HTMLElement>(selector: string, root: ParentNode = document) => root.querySelector<T>(selector)!;
 const $$ = <T extends Element = HTMLElement>(selector: string, root: ParentNode = document) => [...root.querySelectorAll<T>(selector)];
@@ -54,6 +55,7 @@ const regionFor = (chapter: Chapter): Region => narrow.matches
 function pickStep(chapter: Chapter, index: number) {
   if (index === step) return;
   step = index;
+  track('screen', { name: chapter.steps[index].textContent!.trim() });
   chapter.steps.forEach((button, i) => {
     mark(button, i === index);
     stretch(button, i === index ? Number(button.dataset.width) : 66);
@@ -65,6 +67,7 @@ function enter(chapter: Chapter, form: number) {
     host.classList.remove('touchable');
     current?.el.classList.remove('active');
     current = chapter;
+    trackChapter(chapter.id);
     chapter.el.classList.add('active');
     document.body.dataset.ground = chapter.ground;
     document.body.dataset.chapter = chapter.id;
@@ -162,6 +165,7 @@ let copied = 0;
 copyEmail.addEventListener('click', async () => {
   const done = await navigator.clipboard?.writeText('chinmayajha@gmail.com').then(() => true, () => false);
   copyEmail.textContent = done ? 'Copied' : 'Not copied';
+  if (done) track('email', { text: 'the email address' });
   clearTimeout(copied);
   copied = window.setTimeout(() => (copyEmail.textContent = 'Copy'), 2000);
 });
@@ -179,13 +183,29 @@ const heroTargets: Record<(typeof heroRows)[number], string> = {
   OPTICS: '#optics', MODEL: '#model', DRIVER: '#drivers', FIXES: '#fixes', WORK: '#work',
 };
 
+const tileName = (tag: number) => {
+  switch (stage?.name) {
+    case 'phone': return heroRows[tag].toLowerCase();
+    case 'fixes': return `pull request: ${pulls[tag].title}`;
+    case 'career': return `job: ${$(`.jobs [data-job="${tag}"] h3`).textContent}`;
+    case 'stack': return `layer: ${$('dt', layerRows[tag]).textContent!.trim()}`;
+    case 'keyboard': return `key: ${keyAt(tag)}`;
+    default: return stage?.name;
+  }
+};
+
 function press(tag: number) {
-  if (tag < 0 || !stage) return;
+  if (!stage) return;
+  if (tag < 0) return track('miss');
+  track('tile', { part: tileName(tag) });
   if (stage.name === 'phone') $(heroTargets[heroRows[tag]]).scrollIntoView();
   if (stage.name === 'fixes') selectProject(pulls[tag].project, tag);
   if (stage.name === 'career') selectJob(tag);
   if (stage.name === 'stack') selectLayer(tag);
-  if (stage.name === 'keyboard' && typeKey(keyAt(tag), stage.seconds)) stage.repaint();
+  if (stage.name === 'keyboard' && typeKey(keyAt(tag), stage.seconds)) {
+    track('key', { k: keyAt(tag), tile: true });
+    stage.repaint();
+  }
 }
 
 if (stage) {
@@ -213,6 +233,7 @@ if (stage) {
     if (stage.name !== 'keyboard' || event.metaKey || event.ctrlKey || event.altKey) return;
     if (event.key.length !== 1 || (event.key === ' ' && !typing.manual)) return;
     if (!typeKey(event.key, stage.seconds)) return;
+    track('key', { k: event.key.toUpperCase() });
     event.preventDefault();
     stage.repaint();
   });
@@ -233,3 +254,4 @@ addEventListener('scroll', follow, { passive: true });
 narrow.addEventListener('change', follow);
 document.fonts.ready.then(follow);
 follow();
+startTracking();

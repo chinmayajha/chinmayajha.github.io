@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "deploy": "npm run build && cf deploy ./dist",
+    "deploy": "tsc --noEmit && tsc --noEmit -p worker && cf deploy --mode cloudflare",
     "pull": "node scripts/pull-github.mjs"
   },
   "dependencies": {
@@ -17,6 +17,8 @@
     "three": "^0.188.0"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.2.3",
+    "@cloudflare/workers-types": "^5.20261217.1",
     "@types/node": "^26.6.12",
     "@types/three": "^0.188.0",
     "cf": "^1.4.0",
