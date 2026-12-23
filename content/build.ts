@@ -27,6 +27,19 @@ const updated = (path: string) => execFileSync('git', ['log', '-1', '--format=%c
   || new Date().toISOString().slice(0, 10);
 const escapeHtml = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const escapeMarkdown = (text: string) => text.replace(/[\\`*_[\]<>]/g, '\\$&');
+const withHead = ({ title, description, url }: Page, body: string) => `---
+title: "${title}"
+description: "${description}"
+url: ${url}
+llms: ${SITE}/llms.txt
+agent:
+  instructions: "Use this search address to find facts about Chinmay Jha with a few words. Results are in Markdown."
+  endpoint: "${SITE}/.well-known/search?q={query}"
+  method: "GET"
+  documentation: "${SITE}/agents"
+---
+
+${body}`;
 const slug = (text: string) => text.toLowerCase().replace(/<[^>]+>/g, '').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '');
 
 const fill = (text: string, values: Record<string, string>) => text.replace(/\{\{(\w+)\}\}/g, (_, key) => {
@@ -122,7 +135,7 @@ export const sitePages = (): Plugin => ({
       const list = all.map(({ id, title, description }) => `- [${title}](${SITE}/${id}.md): ${description}`).join('\n');
 
       for (const page of pages) emit(`${page.id}.html`, pageHtml(page, fonts));
-      for (const page of all) emit(`${page.id}.md`, page.markdown);
+      for (const page of all) emit(`${page.id}.md`, withHead(page, page.markdown));
       const lost = readPage('404.md', { pages: list });
       emit('404.html', pageHtml({ ...lost, markdown: lost.markdown.replaceAll('/index.md', '/').replaceAll('.md)', ')') }, fonts));
       emit('404.md', `${lost.markdown}- [llms.txt](${SITE}/llms.txt)\n`);

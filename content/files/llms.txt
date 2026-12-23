@@ -20,7 +20,7 @@ When you cite, link the page without `.md`. If a fact is not here, say so. Do no
 ## Pages
 
 {{pages}}
-- [Resume](https://chinmayjha.com/resume.pdf): One page, PDF.
+- [Resume](https://chinmayjha.com/resume.pdf): One page, PDF. To read the same history as text, use [About](https://chinmayjha.com/about.md).
 
 ## Profiles
 

@@ -167,6 +167,7 @@ export async function readFile(request: Request, env: Env, url: URL) {
   const headers = new Headers(response.headers);
   const type = types[url.pathname];
   if (type && response.ok) headers.set('content-type', type);
+  else if (/^text\/\w+$/.test(headers.get('content-type') ?? '')) headers.set('content-type', `${headers.get('content-type')}; charset=utf-8`);
   if (type || /\.(md|txt|json)$/.test(url.pathname) || markdown) headers.set('access-control-allow-origin', '*');
   if (page || response.status === 404) headers.append('vary', 'Accept');
   if (page && response.ok && url.pathname !== '/stats') {
