@@ -104,7 +104,8 @@ h2 { font-size: clamp(2.4rem, 5vw, 5rem); line-height: .95; text-wrap: balance; 
     transition: background-color .9s cubic-bezier(.6, 0, .2, 1); touch-action: pan-y;
   }
   .bar { height: var(--bar); padding-block: .7rem .4rem; }
-  .bar nav { gap: 1.1rem; }
+  .bar nav { gap: clamp(.6rem, 3.6vw, 1.1rem); }
+  .bar a { font-size: clamp(.8rem, 3.9vw, 1rem); white-space: nowrap; }
   .chapter, .chapter.hero { height: auto; min-height: 100vh; }
   .chapter.last { height: auto; min-height: 100svh; }
   .hold, [data-side="right"] .hold { position: static; min-height: 0; align-items: flex-start; justify-content: flex-start; padding: 3rem var(--edge) 4rem; }
