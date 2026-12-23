@@ -43,6 +43,9 @@ async function read<T>(path: string): Promise<T | undefined> {
   const response = await fetch(`/stats/${path}`);
   if (response.status === 401) return void askForKey();
   if (!response.ok) throw new Error(`${path}: ${response.status}`);
+  try {
+    localStorage.setItem('own', '1');
+  } catch { /* your own visits then count as visitors */ }
   return response.json();
 }
 
@@ -188,8 +191,5 @@ function route() {
   show.catch((error) => root.replaceChildren(make('p', {}, `The stats did not load. ${error.message}`)));
 }
 
-try {
-  localStorage.setItem('own', '1');
-} catch { /* your own visits then count as visitors */ }
 addEventListener('hashchange', route);
 route();

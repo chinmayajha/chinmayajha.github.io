@@ -155,6 +155,10 @@ export default {
         return new Response(null, { status: 503 });
       });
     }
+    if (/^\/stats(\/|$|\.html$)/.test(url.pathname) && url.protocol === 'http:' && url.hostname.endsWith('chinmayjha.com')) {
+      url.protocol = 'https:';
+      return Response.redirect(url.href, 301);
+    }
     if (url.pathname.startsWith('/stats/')) return stats(request, env, url);
     const response = await env.ASSETS.fetch(request);
     if (url.pathname !== '/stats') {
