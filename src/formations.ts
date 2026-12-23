@@ -1,5 +1,5 @@
 import github from './data/github.json';
-import { Pixels, inkIndex, type Ink } from './pixels';
+import { Pixels, inkIndex, type Ink, textWidth } from './pixels';
 
 export interface Cell {
   x: number;
@@ -108,7 +108,7 @@ const phone = device({
       const active = i === current;
       const pressed = active && phase > 0.55 && phase < 0.72;
       s.rect(0, y, 26, 8, heroInks[i], active ? press(phase) : 0);
-      s.text(label, 1 + Math.ceil((24 - label.length * 4 + 1) / 2), y + 2, pressed ? 'signal' : 'ink');
+      s.text(label, 1 + Math.floor((25 - textWidth(label)) / 2), y + 2, pressed ? 'signal' : 'ink');
       if (active && phase > 0.22 && phase < 0.9) s.ring(0, y - 1, 26, 10, 'signal', 1.6);
     });
   },
@@ -199,7 +199,7 @@ const terminal = device({
       budget -= line.length;
       const y = 2 + i * 6;
       s.text(shown, 2, y, 'phosphor');
-      if (shown && budget < 0 && t % 0.6 < 0.35) s.rect(2 + shown.length * 4, y, 3, 5, 'phosphor');
+      if (shown && budget < 0 && t % 0.6 < 0.35) s.rect(2 + textWidth(shown), y, 3, 5, 'phosphor');
     });
     if (budget > 6) s.ring(0, 24, 38, 9, 'signal', 1.2);
   },
@@ -401,7 +401,7 @@ const keyboard: Formation = (() => {
         : step > 0 && step <= script.length && (t * 5) % 1 < 0.6 ? script[step - 1] : '';
       strip.clear('ink');
       strip.text(text, 2, 2, 'marigold');
-      if (t % 1 < 0.55) strip.rect(2 + text.length * 4, 2, 1, 5, 'white');
+      if (t % 1 < 0.55) strip.rect(2 + textWidth(text), 2, 1, 5, 'white');
       for (let i = 0; i < stripSource.length; i++) {
         if (stripSource[i] >= 0) paint(i, strip.ink[stripSource[i]], 0);
       }
@@ -453,11 +453,10 @@ const healing: Formation = (() => {
       base.cells.forEach((c, i) => {
         const tag = c.tag!;
         const place = rank.get(tag);
-        if (place === undefined) return paint(i, inkIndex.signal, -1.8);
+        if (place === undefined) return paint(i, inkIndex.ink, -1.8);
         const at = place < HEALED_FIRST_STEP ? 1.6 + place * 0.012 : 3.7 + (place - HEALED_FIRST_STEP) * 0.45;
         const healed = cycle > at;
-        const second = place >= HEALED_FIRST_STEP;
-        paint(i, healed ? (second ? inkIndex.marigold : inkIndex.teal) : inkIndex.mist, healed ? 1.6 : -1.4);
+        paint(i, inkIndex[healed ? 'marigold' : 'mist'], healed ? 1.6 : -1.4);
       });
     },
   };
@@ -483,14 +482,14 @@ const fixes: Formation = (() => {
 })();
 
 const jobs: { from: number; to: number; ink: Ink }[] = [
-  { from: 0, to: 3, ink: 'rose' },
-  { from: 9, to: 12, ink: 'sky' },
-  { from: 15, to: 23, ink: 'white' },
-  { from: 24, to: 27, ink: 'leaf' },
-  { from: 26, to: 32, ink: 'teal' },
+  { from: 2, to: 5, ink: 'rose' },
+  { from: 11, to: 14, ink: 'sky' },
+  { from: 17, to: 25, ink: 'white' },
+  { from: 26, to: 29, ink: 'marigold' },
+  { from: 28, to: 34, ink: 'teal' },
 ];
 export const activeJob = { index: 4 };
-const MONTHS = 32;
+const MONTHS = 34;
 
 const career: Formation = (() => {
   const cells: Cell[] = [];
@@ -511,13 +510,13 @@ const career: Formation = (() => {
   });
   const years = new Pixels(Math.ceil(MONTHS * month), 5);
   years.clear('ink');
-  for (const [label, from] of [['2025', 8], ['2026', 20]] as const) years.text(label, Math.round(from * month), 0, 'white');
+  for (const [label, from] of [['2024', 0], ['2025', 10], ['2026', 22]] as const) years.text(label, Math.round(from * month), 0, 'white');
   years.ink.forEach((ink, i) => {
     if (ink === inkIndex.white) cells.push(cell(left + (i % years.w), -16 - Math.floor(i / years.w), 'ink'));
   });
   return {
     cells,
-    size: [MONTHS * month, 46],
+    size: [MONTHS * month, 54],
     tilt: [-0.52, -0.42],
     live(_, paint) {
       cells.forEach((c, i) => {
@@ -530,7 +529,8 @@ const career: Formation = (() => {
 
 export const aversion = { lambda: 2.25 };
 const CURVE_HALF = 30;
-const CURVE_DEPTH = 11;
+const CURVE_DEPTH = 6;
+const CURVE_RISE = 7;
 
 const curve: Formation = (() => {
   const cells: Cell[] = [];
@@ -539,18 +539,26 @@ const curve: Formation = (() => {
       cells.push(cell(col, 0, col < 0 ? 'signal' : 'white', { z: -row, tag: col, h: 1.1 }));
     }
   }
-  for (let col = -CURVE_HALF; col <= CURVE_HALF; col++) cells.push(cell(col, 0, 'mist', { z: 1.5, h: 0.4, d: 0.4 }));
-  for (let row = -24; row <= 14; row++) cells.push(cell(0, row, 'mist', { z: 1.5, w: 0.4, d: 0.4 }));
-  return { cells, size: [60, 38], tilt: [0.2, 0.44] };
+  for (let col = -CURVE_HALF; col <= CURVE_HALF; col++) cells.push(cell(col, CURVE_RISE, 'mist', { z: 1.5, h: 0.4, d: 0.4 }));
+  for (let row = -20; row <= 18; row++) cells.push(cell(0, row, 'mist', { z: 1.5, w: 0.4, d: 0.4 }));
+  for (const [word, left, top] of [['LOSS', -26, 8], ['GAIN', 11, -2]] as const) {
+    const sign = new Pixels(15, 5);
+    sign.clear('ink');
+    sign.text(word, 0, 0, 'white');
+    sign.ink.forEach((ink, i) => {
+      if (ink === inkIndex.white) cells.push(cell(left + (i % 15), CURVE_RISE + top - Math.floor(i / 15), 'ink', { z: 1.5 }));
+    });
+  }
+  return { cells, size: [64, 48], tilt: [0.12, 0.3] };
 })();
 
 export function curveHeight(col: number) {
-  const value = Math.abs(col / CURVE_HALF) ** 0.88 * 10.5;
+  const value = Math.abs(col / CURVE_HALF) ** 0.88 * 9;
   return col < 0 ? -aversion.lambda * value : value;
 }
 
 export function shapeCurve() {
-  for (const c of curve.cells) if (c.tag !== undefined) c.y = curveHeight(c.tag);
+  for (const c of curve.cells) if (c.tag !== undefined) c.y = CURVE_RISE + curveHeight(c.tag);
 }
 shapeCurve();
 

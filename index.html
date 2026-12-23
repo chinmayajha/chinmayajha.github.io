@@ -61,20 +61,20 @@
         </ul>
         <ul class="links">
           <li><a href="https://optics-framework.org/playground">Run it in your browser</a></li>
-          <li><a href="https://github.com/mozarkai/optics-framework">Source</a></li>
+          <li><a href="https://github.com/mozarkai/optics-framework" aria-label="Source of Optics Framework">Source</a></li>
         </ul>
       </div></div>
     </section>
 
     <section class="chapter" id="model" data-nav="optics" data-form="healing" data-ground="sky">
       <div class="hold"><div class="copy">
-        <h2 data-width="110">113 of 114 repaired</h2>
-        <p>When an app changes, its tests lose their buttons. I tuned a 2-billion-parameter model to find them again. In a trial with one app on a real phone, it missed one.</p>
-        <p>It runs on one GPU, so screenshots can stay in the building.</p>
+        <h2 data-width="110">113 of 114 buttons found</h2>
+        <p>When an app changes, its tests can no longer find the buttons. I tuned a small AI model, <span class="whole">Qwen3.5-2B</span>, to find them again. In a trial with one app on a real phone, it missed one.</p>
+        <p>On screens from 96 apps, tuning raised its score on the harder cases from 78% to 85%. It runs on one GPU, so screenshots can stay in the building.</p>
         <ul class="links">
           <li><a href="https://chinmayajha.github.io/qwen-self-heal/">Results</a></li>
           <li><a href="https://optics-framework.org/blog/small-model-self-heal">Write-up</a></li>
-          <li><a href="https://github.com/chinmayajha/qwen-self-heal">Source</a></li>
+          <li><a href="https://github.com/chinmayajha/qwen-self-heal" aria-label="Source of the model">Source</a></li>
         </ul>
       </div></div>
     </section>
@@ -82,31 +82,31 @@
     <section class="chapter" id="airhand" data-nav="optics" data-form="keyboard" data-ground="teal" data-side="right">
       <div class="hold"><div class="copy">
         <h2 data-width="140">airhand</h2>
-        <p>A Python library that turns a small USB board into a Bluetooth keyboard and mouse for any phone, computer or TV. Nothing is installed on the device.</p>
+        <p>A Python library that turns an ESP32 board into a Bluetooth keyboard and mouse that you pair with a phone, computer or TV. Nothing is installed on the device.</p>
         <ul class="links">
           <li><a href="https://pypi.org/project/airhand/">PyPI</a></li>
-          <li><a href="https://github.com/chinmayajha/airhand">Source</a></li>
+          <li><a href="https://github.com/chinmayajha/airhand" aria-label="Source of airhand">Source</a></li>
         </ul>
       </div></div>
     </section>
 
     <section class="chapter" id="drivers" data-nav="optics" data-form="layered" data-ground="marigold">
       <div class="hold"><div class="copy">
-        <h2 data-width="96">A driver for desktop apps</h2>
-        <p>appium-xa11y-driver lets a test press a real button in a real app on macOS, Linux and Windows.</p>
+        <h2 data-width="96">An Appium driver for desktops</h2>
+        <p>I wrote appium-xa11y-driver. It lets a test press a real button in a real app on macOS, Linux and Windows.</p>
         <ul class="links">
           <li><a href="https://www.npmjs.com/package/appium-xa11y-driver">npm</a></li>
-          <li><a href="https://github.com/chinmayajha/appium-xa11y-driver">Source</a></li>
+          <li><a href="https://github.com/chinmayajha/appium-xa11y-driver" aria-label="Source of the desktop driver">Source</a></li>
         </ul>
       </div></div>
     </section>
 
     <section class="chapter" id="fixes" data-nav="optics" data-form="fixes" data-ground="navy" data-side="right">
       <div class="hold"><div class="copy">
-        <h2 data-width="92">{{pullCount}} open-source contributions</h2>
-        <p>Pull requests that the maintainers of {{projectCount}} projects merged. Three of them:</p>
+        <h2 data-width="92">{{pullCount}} merged pull requests</h2>
+        <p>The maintainers of {{projectCount}} open-source projects accepted them. Three examples:</p>
         <ul class="picks">
-          <li><a href="https://github.com/appium/appium-android/pull/44">Appium</a> could start the wrong driver for Chrome on Android when Chrome and the system web view had different versions. The maintainers <a href="https://github.com/appium/appium-android/pull/44#issuecomment-7473625361">offered to pay for the fix</a>.</li>
+          <li><a href="https://github.com/appium/appium-android/pull/44">Appium</a> could start the wrong Chromedriver on Android when Chrome and the system web view had different versions. The maintainers <a href="https://github.com/appium/appium-android/pull/44#issuecomment-7473625361">offered to pay for the fix</a>.</li>
           <li><a href="https://github.com/xa11y/xa11y/pull/753">xa11y</a> typed the wrong letters on Linux with a French or German keyboard.</li>
           <li><a href="https://github.com/pnpm/pnpm/pull/17882">pnpm</a> said “Already up to date” and skipped a runtime that the project had just asked for.</li>
         </ul>
@@ -121,7 +121,7 @@
         <ol class="jobs">
           <li data-job="4">
             <h3>Mozark.AI</h3><p class="role">Product Engineer, July 2026 to now, Gurugram</p>
-            <p>I wrote the gateway that runs Optics at scale and the MCP server that lets AI agents drive live devices. I also work across the low-code test platform around them. I am a co-inventor on a filed patent application for context-aware element resolution in automated testing.</p>
+            <p>I wrote the gateway that runs many Optics tests at once, and the MCP server that lets AI agents control real devices. I am a co-inventor on a filed patent application for context-aware element resolution in automated testing.</p>
           </li>
           <li data-job="3">
             <h3>Goldman Sachs</h3><p class="role">Summer Analyst, May to July 2026</p>
@@ -133,7 +133,7 @@
           </li>
           <li data-job="1">
             <h3>Franklin Templeton</h3><p class="role">Business Excellence Intern, February to April 2025</p>
-            <p>I automated extraction from client query documents, checked against the CRM.</p>
+            <p>I automated data extraction from client query documents and checked the data against the CRM.</p>
           </li>
           <li data-job="0">
             <h3>FourKites</h3><p class="role">Software Engineering Intern, May to July 2024</p>
@@ -148,7 +148,7 @@
         <h2 data-width="104">BITS Pilani</h2>
         <p>A dual degree, 2022 to 2027: BE in Electronics and Communication, and MSc in Economics.</p>
         <p>My thesis asks whether prospect theory, where a loss hurts more than an equal gain pleases, explains lottery-like stocks in India.</p>
-        <label class="slider">Loss aversion <output>2.25</output>
+        <label class="slider"><span>A loss hurts <output>2.25</output>× as much as a gain</span>
           <input type="range" min="1" max="3" step="0.05" value="2.25">
         </label>
       </div></div>

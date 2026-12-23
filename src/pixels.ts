@@ -20,12 +20,15 @@ export const inkIndex = Object.fromEntries(inks.map((name, i) => [name, i])) as 
 
 const glyphs: Record<string, string> = {
   A: '25755', B: '65656', C: '34443', D: '65556', E: '74647', F: '74644', G: '34553', H: '55755',
-  I: '72227', J: '11152', K: '55655', L: '44447', M: '57755', N: '65555', O: '25552', P: '65644',
-  Q: '25563', R: '65655', S: '34216', T: '72222', U: '55557', V: '55552', W: '55775', X: '55255',
+  I: '72227', J: '11152', K: '55655', L: '44447', M: 'hrlhh', N: '65555', O: '25552', P: '65644',
+  Q: '25563', R: '65655', S: '34216', T: '72222', U: '55557', V: '55552', W: 'hhlrh', X: '55255',
   Y: '55222', Z: '71247', 0: '75557', 1: '26227', 2: '61247', 3: '61216', 4: '55711', 5: '74616',
   6: '34757', 7: '71122', 8: '75757', 9: '75716', '.': '00002', ':': '02020', '>': '42124', '-': '00700',
   '/': '11244', '_': '00007', '=': '07070', '+': '02720', '!': '22202', '@': '25743', '?': '61202', ',': '00024',
 };
+
+const columns = (char: string) => (char === 'M' || char === 'W' ? 5 : 3);
+export const textWidth = (value: string) => [...value.toUpperCase()].reduce((sum, char) => sum + columns(char) + 1, 0);
 
 export class Pixels {
   readonly ink: Int8Array;
@@ -63,13 +66,14 @@ export class Pixels {
   text(value: string, x: number, y: number, ink: Ink) {
     for (const char of value.toUpperCase()) {
       const rows = glyphs[char];
+      const wide = columns(char);
       if (rows) {
         for (let r = 0; r < 5; r++) {
-          const bits = Number(rows[r]);
-          for (let c = 0; c < 3; c++) if (bits & (4 >> c)) this.rect(x + c, y + r, 1, 1, ink);
+          const bits = parseInt(rows[r], 32);
+          for (let c = 0; c < wide; c++) if (bits & (1 << (wide - 1 - c))) this.rect(x + c, y + r, 1, 1, ink);
         }
       }
-      x += 4;
+      x += wide + 1;
     }
   }
 }

@@ -91,8 +91,8 @@ chapters.forEach(({ el, steps }) => steps.forEach((button, i) => button.addEvent
 
 const projectList = $<HTMLSelectElement>('.projects');
 const pullList = $('.pulls');
-const SHOWN = 4;
-projectList.append(...github.projects.map(({ repo, pulls: merged }, i) => new Option(`${repo.split('/')[1]} (${merged.length})`, String(i))));
+const SHOWN = 3;
+projectList.append(...github.projects.map(({ repo, pulls: merged }, i) => new Option(`${merged.length} merged in ${repo.split('/')[1]}`, String(i))));
 projectList.addEventListener('change', () => selectProject(Number(projectList.value)));
 
 function pullRow(text: string, href: string, index = -1) {
