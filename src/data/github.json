@@ -1,0 +1,578 @@
+{
+  "stars": 606,
+  "opticsPulls": 292,
+  "pullCount": 71,
+  "projects": [
+    {
+      "repo": "xa11y/xa11y",
+      "pulls": [
+        {
+          "repo": "xa11y/xa11y",
+          "title": "Linux Wayland: type through the compositor's keyboard layout",
+          "url": "https://github.com/xa11y/xa11y/pull/753",
+          "date": "2026-12-11"
+        },
+        {
+          "repo": "xa11y/xa11y",
+          "title": "Linux Wayland: find a floating window in the Sway tree",
+          "url": "https://github.com/xa11y/xa11y/pull/752",
+          "date": "2026-12-11"
+        },
+        {
+          "repo": "xa11y/xa11y",
+          "title": "Read the placeholder text of text inputs",
+          "url": "https://github.com/xa11y/xa11y/pull/718",
+          "date": "2026-11-19"
+        },
+        {
+          "repo": "xa11y/xa11y",
+          "title": "macOS: scroll goes the way the caller asked while a wheel inverter runs",
+          "url": "https://github.com/xa11y/xa11y/pull/715",
+          "date": "2026-11-18"
+        },
+        {
+          "repo": "xa11y/xa11y",
+          "title": "macOS: posted input waits until it gets through the event taps of other apps",
+          "url": "https://github.com/xa11y/xa11y/pull/714",
+          "date": "2026-11-18"
+        },
+        {
+          "repo": "xa11y/xa11y",
+          "title": "macOS: a table lists each cell once",
+          "url": "https://github.com/xa11y/xa11y/pull/713",
+          "date": "2026-11-17"
+        },
+        {
+          "repo": "xa11y/xa11y",
+          "title": "macOS: search from an application walks the children children() lists",
+          "url": "https://github.com/xa11y/xa11y/pull/712",
+          "date": "2026-11-17"
+        },
+        {
+          "repo": "xa11y/xa11y",
+          "title": "Linux: an app that exits during a registry read is gone, not a failure",
+          "url": "https://github.com/xa11y/xa11y/pull/711",
+          "date": "2026-11-17"
+        },
+        {
+          "repo": "xa11y/xa11y",
+          "title": "macOS: a static text with no value is named by its AXDescription",
+          "url": "https://github.com/xa11y/xa11y/pull/705",
+          "date": "2026-11-12"
+        },
+        {
+          "repo": "xa11y/xa11y",
+          "title": "linux: reads through the App of an exited process are stale",
+          "url": "https://github.com/xa11y/xa11y/pull/691",
+          "date": "2026-11-11"
+        },
+        {
+          "repo": "xa11y/xa11y",
+          "title": "macOS: keys after a function key do not get the Fn flag",
+          "url": "https://github.com/xa11y/xa11y/pull/687",
+          "date": "2026-11-11"
+        },
+        {
+          "repo": "xa11y/xa11y",
+          "title": "js: keep the native error code on typed errors",
+          "url": "https://github.com/xa11y/xa11y/pull/685",
+          "date": "2026-11-11"
+        },
+        {
+          "repo": "xa11y/xa11y",
+          "title": "linux: foreground app on X11 follows the EWMH active window",
+          "url": "https://github.com/xa11y/xa11y/pull/680",
+          "date": "2026-11-11"
+        },
+        {
+          "repo": "xa11y/xa11y",
+          "title": "linux: X11 full screenshots follow a RandR size change",
+          "url": "https://github.com/xa11y/xa11y/pull/679",
+          "date": "2026-11-11"
+        },
+        {
+          "repo": "xa11y/xa11y",
+          "title": "linux: GTK 4 bounds on X11 skip the window shadow",
+          "url": "https://github.com/xa11y/xa11y/pull/677",
+          "date": "2026-11-10"
+        },
+        {
+          "repo": "xa11y/xa11y",
+          "title": "macOS: type_text sends one key event per character",
+          "url": "https://github.com/xa11y/xa11y/pull/676",
+          "date": "2026-11-10"
+        }
+      ]
+    },
+    {
+      "repo": "conventional-changelog/commitlint",
+      "pulls": [
+        {
+          "repo": "conventional-changelog/commitlint",
+          "title": "fix(load): keep every local plugin instead of only the last one",
+          "url": "https://github.com/conventional-changelog/commitlint/pull/5114",
+          "date": "2026-11-09"
+        },
+        {
+          "repo": "conventional-changelog/commitlint",
+          "title": "docs: show how to load a local plugin from its own file",
+          "url": "https://github.com/conventional-changelog/commitlint/pull/5111",
+          "date": "2026-11-09"
+        },
+        {
+          "repo": "conventional-changelog/commitlint",
+          "title": "docs: describe the plugin rule contract and fix how plugin rules are named",
+          "url": "https://github.com/conventional-changelog/commitlint/pull/5107",
+          "date": "2026-11-09"
+        },
+        {
+          "repo": "conventional-changelog/commitlint",
+          "title": "docs(lint): pass the loaded plugins and ignores to lint in the examples",
+          "url": "https://github.com/conventional-changelog/commitlint/pull/5105",
+          "date": "2026-11-08"
+        },
+        {
+          "repo": "conventional-changelog/commitlint",
+          "title": "feat(rules): add header-breaking-change to reject BREAKING CHANGE in the header",
+          "url": "https://github.com/conventional-changelog/commitlint/pull/5104",
+          "date": "2026-11-08"
+        },
+        {
+          "repo": "conventional-changelog/commitlint",
+          "title": "fix(rules): check subject-case when the subject starts with whitespace",
+          "url": "https://github.com/conventional-changelog/commitlint/pull/5103",
+          "date": "2026-11-08"
+        },
+        {
+          "repo": "conventional-changelog/commitlint",
+          "title": "fix(cli): read core.commentString and handle core.commentChar=auto in edit mode",
+          "url": "https://github.com/conventional-changelog/commitlint/pull/5101",
+          "date": "2026-11-08"
+        }
+      ]
+    },
+    {
+      "repo": "sqlfluff/sqlfluff",
+      "pulls": [
+        {
+          "repo": "sqlfluff/sqlfluff",
+          "title": "SQLite: parse [bracketed] identifiers",
+          "url": "https://github.com/sqlfluff/sqlfluff/pull/9048",
+          "date": "2026-11-09"
+        },
+        {
+          "repo": "sqlfluff/sqlfluff",
+          "title": "SQLite: parse INDEXED BY and NOT INDEXED",
+          "url": "https://github.com/sqlfluff/sqlfluff/pull/9047",
+          "date": "2026-11-09"
+        },
+        {
+          "repo": "sqlfluff/sqlfluff",
+          "title": "SQLite: parse ==, ISNULL, NOTNULL and postfix NOT NULL",
+          "url": "https://github.com/sqlfluff/sqlfluff/pull/9046",
+          "date": "2026-11-09"
+        },
+        {
+          "repo": "sqlfluff/sqlfluff",
+          "title": "SQLite: parse COLLATE in expressions",
+          "url": "https://github.com/sqlfluff/sqlfluff/pull/9044",
+          "date": "2026-11-09"
+        },
+        {
+          "repo": "sqlfluff/sqlfluff",
+          "title": "SQLite: parse SAVEPOINT, RELEASE and BEGIN transaction modes",
+          "url": "https://github.com/sqlfluff/sqlfluff/pull/9043",
+          "date": "2026-11-09"
+        },
+        {
+          "repo": "sqlfluff/sqlfluff",
+          "title": "SQLite: allow the remaining fallback keywords as identifiers",
+          "url": "https://github.com/sqlfluff/sqlfluff/pull/9045",
+          "date": "2026-11-06"
+        }
+      ]
+    },
+    {
+      "repo": "appium/appium-android",
+      "pulls": [
+        {
+          "repo": "appium/appium-android",
+          "title": "fix(driver-lib): skip CDP requests to frozen webview processes",
+          "url": "https://github.com/appium/appium-android/pull/88",
+          "date": "2026-11-08"
+        },
+        {
+          "repo": "appium/appium-android",
+          "title": "fix(driver-lib): wait for the keyguard to go away after a simple unlock",
+          "url": "https://github.com/appium/appium-android/pull/87",
+          "date": "2026-11-06"
+        },
+        {
+          "repo": "appium/appium-android",
+          "title": "fix(driver-lib): report an empty selector as an invalid selector",
+          "url": "https://github.com/appium/appium-android/pull/86",
+          "date": "2026-11-06"
+        },
+        {
+          "repo": "appium/appium-android",
+          "title": "fix(chromedriver): read Chrome's own version for a Chrome browser session",
+          "url": "https://github.com/appium/appium-android/pull/44",
+          "date": "2026-10-23"
+        }
+      ]
+    },
+    {
+      "repo": "mitsuhiko/minijinja",
+      "pulls": [
+        {
+          "repo": "mitsuhiko/minijinja",
+          "title": "Fix reverse of maps and reversible iterables, allow last on maps",
+          "url": "https://github.com/mitsuhiko/minijinja/pull/1015",
+          "date": "2026-11-07"
+        },
+        {
+          "repo": "mitsuhiko/minijinja",
+          "title": "Repeat strings and sequences zero times for a negative count",
+          "url": "https://github.com/mitsuhiko/minijinja/pull/1014",
+          "date": "2026-11-07"
+        },
+        {
+          "repo": "mitsuhiko/minijinja",
+          "title": "Add count argument to the replace filter",
+          "url": "https://github.com/mitsuhiko/minijinja/pull/1013",
+          "date": "2026-11-06"
+        },
+        {
+          "repo": "mitsuhiko/minijinja",
+          "title": "fix: order booleans like numbers in comparisons",
+          "url": "https://github.com/mitsuhiko/minijinja/pull/1011",
+          "date": "2026-11-06"
+        }
+      ]
+    },
+    {
+      "repo": "tobymao/sqlglot",
+      "pulls": [
+        {
+          "repo": "tobymao/sqlglot",
+          "title": "fix(sqlite): parse REINDEX as a command",
+          "url": "https://github.com/tobymao/sqlglot/pull/8929",
+          "date": "2026-11-09"
+        },
+        {
+          "repo": "tobymao/sqlglot",
+          "title": "fix(sqlite): keep STRICT and parse WITHOUT ROWID table options",
+          "url": "https://github.com/tobymao/sqlglot/pull/8925",
+          "date": "2026-11-07"
+        },
+        {
+          "repo": "tobymao/sqlglot",
+          "title": "fix(sqlite): parse underscore digit separators in numbers",
+          "url": "https://github.com/tobymao/sqlglot/pull/8923",
+          "date": "2026-11-06"
+        },
+        {
+          "repo": "tobymao/sqlglot",
+          "title": "fix(tokenizer): parse SAVEPOINT and RELEASE as commands",
+          "url": "https://github.com/tobymao/sqlglot/pull/8920",
+          "date": "2026-11-06"
+        }
+      ]
+    },
+    {
+      "repo": "appium/appium-ios",
+      "pulls": [
+        {
+          "repo": "appium/appium-ios",
+          "title": "fix(remote-debugger): ignore unrelated apps connecting during selectApp",
+          "url": "https://github.com/appium/appium-ios/pull/172",
+          "date": "2026-11-14"
+        },
+        {
+          "repo": "appium/appium-ios",
+          "title": "fix(coresim): include the failure reason and underlying errors in operation errors",
+          "url": "https://github.com/appium/appium-ios/pull/163",
+          "date": "2026-11-06"
+        }
+      ]
+    },
+    {
+      "repo": "Devanshgoel-123/diskpilot",
+      "pulls": [
+        {
+          "repo": "Devanshgoel-123/diskpilot",
+          "title": "fix(devtools): find Go from mise and asdf; clearer summary without caches",
+          "url": "https://github.com/Devanshgoel-123/diskpilot/pull/2",
+          "date": "2026-11-07"
+        },
+        {
+          "repo": "Devanshgoel-123/diskpilot",
+          "title": "feat: add Go support (module cache, build cache, GOPATH)",
+          "url": "https://github.com/Devanshgoel-123/diskpilot/pull/1",
+          "date": "2026-11-06"
+        }
+      ]
+    },
+    {
+      "repo": "fancy-regex/fancy-regex",
+      "pulls": [
+        {
+          "repo": "fancy-regex/fancy-regex",
+          "title": "Let a backref inside its own group read the previous capture",
+          "url": "https://github.com/fancy-regex/fancy-regex/pull/329",
+          "date": "2026-11-07"
+        },
+        {
+          "repo": "fancy-regex/fancy-regex",
+          "title": "Run the required iterations of a repetition after an empty iteration",
+          "url": "https://github.com/fancy-regex/fancy-regex/pull/327",
+          "date": "2026-11-07"
+        }
+      ]
+    },
+    {
+      "repo": "fullcalendar/temporal-polyfill",
+      "pulls": [
+        {
+          "repo": "fullcalendar/temporal-polyfill",
+          "title": "Add only calendar units to a PlainDate relativeTo in Duration.compare",
+          "url": "https://github.com/fullcalendar/temporal-polyfill/pull/130",
+          "date": "2026-11-28"
+        },
+        {
+          "repo": "fullcalendar/temporal-polyfill",
+          "title": "Reject days or time alongside months in PlainYearMonth add/subtract",
+          "url": "https://github.com/fullcalendar/temporal-polyfill/pull/129",
+          "date": "2026-11-28"
+        }
+      ]
+    },
+    {
+      "repo": "horejsek/python-fastjsonschema",
+      "pulls": [
+        {
+          "repo": "horejsek/python-fastjsonschema",
+          "title": "Add dependentRequired and dependentSchemas for draft 2019-09",
+          "url": "https://github.com/horejsek/python-fastjsonschema/pull/236",
+          "date": "2026-11-17"
+        },
+        {
+          "repo": "horejsek/python-fastjsonschema",
+          "title": "Resolve $id and $ref inside schema arrays",
+          "url": "https://github.com/horejsek/python-fastjsonschema/pull/235",
+          "date": "2026-11-17"
+        }
+      ]
+    },
+    {
+      "repo": "js-joda/js-joda",
+      "pulls": [
+        {
+          "repo": "js-joda/js-joda",
+          "title": "fix(extra): a range with an unbounded end is not before its max value",
+          "url": "https://github.com/js-joda/js-joda/pull/849",
+          "date": "2026-11-25"
+        },
+        {
+          "repo": "js-joda/js-joda",
+          "title": "fix(core): handle every quote in quoted pattern text",
+          "url": "https://github.com/js-joda/js-joda/pull/848",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "repo": "rolldown/rolldown",
+      "pulls": [
+        {
+          "repo": "rolldown/rolldown",
+          "title": "fix: match sticky regexes only at the start of the string",
+          "url": "https://github.com/rolldown/rolldown/pull/11569",
+          "date": "2026-11-08"
+        },
+        {
+          "repo": "rolldown/rolldown",
+          "title": "fix: add the code location to transform logs and errors at position 0",
+          "url": "https://github.com/rolldown/rolldown/pull/11568",
+          "date": "2026-11-08"
+        }
+      ]
+    },
+    {
+      "repo": "antlr/grammars-v4",
+      "pulls": [
+        {
+          "repo": "antlr/grammars-v4",
+          "title": "[SQLite] Accept ON, DELETE and DEFAULT as pragma values",
+          "url": "https://github.com/antlr/grammars-v4/pull/5170",
+          "date": "2026-11-07"
+        }
+      ]
+    },
+    {
+      "repo": "appium/appium",
+      "pulls": [
+        {
+          "repo": "appium/appium",
+          "title": "docs: add Optics to Ecosystem tools document",
+          "url": "https://github.com/appium/appium/pull/23033",
+          "date": "2026-10-20"
+        }
+      ]
+    },
+    {
+      "repo": "appium/appium-android-driver",
+      "pulls": [
+        {
+          "repo": "appium/appium-android-driver",
+          "title": "fix: skip the webview scan when switching to the native context",
+          "url": "https://github.com/appium/appium-android-driver/pull/1111",
+          "date": "2026-10-20"
+        }
+      ]
+    },
+    {
+      "repo": "appium/appium-inspector",
+      "pulls": [
+        {
+          "repo": "appium/appium-inspector",
+          "title": "feat: add Mozark cloud provider support",
+          "url": "https://github.com/appium/appium-inspector/pull/3384",
+          "date": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "repo": "BasedHardware/omi",
+      "pulls": [
+        {
+          "repo": "BasedHardware/omi",
+          "title": "Fixed the dependency requirement for flutter_gen_runner",
+          "url": "https://github.com/BasedHardware/omi/pull/1771",
+          "date": "2025-02-09"
+        }
+      ]
+    },
+    {
+      "repo": "crewAIInc/crewAI-examples",
+      "pulls": [
+        {
+          "repo": "crewAIInc/crewAI-examples",
+          "title": "Updated README.md - Typing Error",
+          "url": "https://github.com/crewAIInc/crewAI-examples/pull/119",
+          "date": "2024-08-21"
+        }
+      ]
+    },
+    {
+      "repo": "darold/pgFormatter",
+      "pulls": [
+        {
+          "repo": "darold/pgFormatter",
+          "title": "Fix numbers with a signed exponent after a trailing decimal point",
+          "url": "https://github.com/darold/pgFormatter/pull/438",
+          "date": "2026-11-07"
+        }
+      ]
+    },
+    {
+      "repo": "ebitengine/purego",
+      "pulls": [
+        {
+          "repo": "ebitengine/purego",
+          "title": "purego: load errno as a 32-bit int on darwin",
+          "url": "https://github.com/ebitengine/purego/pull/564",
+          "date": "2026-11-10"
+        }
+      ]
+    },
+    {
+      "repo": "fmtlib/fmt",
+      "pulls": [
+        {
+          "repo": "fmtlib/fmt",
+          "title": "Keep subseconds when formatting durations with %OS",
+          "url": "https://github.com/fmtlib/fmt/pull/5019",
+          "date": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "repo": "harttle/liquidjs",
+      "pulls": [
+        {
+          "repo": "harttle/liquidjs",
+          "title": "feat: support forloop.parentloop",
+          "url": "https://github.com/harttle/liquidjs/pull/991",
+          "date": "2026-11-20"
+        }
+      ]
+    },
+    {
+      "repo": "hex2f/gash",
+      "pulls": [
+        {
+          "repo": "hex2f/gash",
+          "title": "Keep each MSYS argument one word after Cygwin splits the command line",
+          "url": "https://github.com/hex2f/gash/pull/25",
+          "date": "2026-11-12"
+        }
+      ]
+    },
+    {
+      "repo": "JSQLParser/JSqlParser",
+      "pulls": [
+        {
+          "repo": "JSQLParser/JSqlParser",
+          "title": "feat: parse SQLite WITHOUT ROWID and STRICT table options",
+          "url": "https://github.com/JSQLParser/JSqlParser/pull/2903",
+          "date": "2026-11-13"
+        }
+      ]
+    },
+    {
+      "repo": "nodecode-ai/nodecode",
+      "pulls": [
+        {
+          "repo": "nodecode-ai/nodecode",
+          "title": "macOS: open openssl@3 by its own path, so Homebrew OpenSSL 4 is never loaded",
+          "url": "https://github.com/nodecode-ai/nodecode/pull/369",
+          "date": "2026-11-07"
+        }
+      ]
+    },
+    {
+      "repo": "pnpm/pnpm",
+      "pulls": [
+        {
+          "repo": "pnpm/pnpm",
+          "title": "fix: record runtimeOnFail in the workspace state",
+          "url": "https://github.com/pnpm/pnpm/pull/17882",
+          "date": "2026-11-09"
+        }
+      ]
+    },
+    {
+      "repo": "python-poetry/poetry",
+      "pulls": [
+        {
+          "repo": "python-poetry/poetry",
+          "title": "fix(version): do not crash on prerelease bump of a dev release",
+          "url": "https://github.com/python-poetry/poetry/pull/11217",
+          "date": "2026-11-15"
+        }
+      ]
+    },
+    {
+      "repo": "yarnpkg/berry",
+      "pulls": [
+        {
+          "repo": "yarnpkg/berry",
+          "title": "fix(shell): treat empty variables as unset in ${X:-} and ${X:+}",
+          "url": "https://github.com/yarnpkg/berry/pull/7331",
+          "date": "2026-11-11"
+        }
+      ]
+    }
+  ]
+}

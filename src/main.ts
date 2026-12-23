@@ -1,0 +1,203 @@
+import '@fontsource-variable/anybody/wdth.css';
+import '@fontsource-variable/hanken-grotesk/wght.css';
+import './style.css';
+import { animate, spring } from 'animejs';
+import github from './data/github.json';
+import {
+  activeJob, aversion, heroRows, keyAt, pulls, selection, shapeCurve, typeKey, typing, type FormationName,
+} from './formations';
+import { Stage, type Region } from './stage';
+
+const $ = <T extends Element = HTMLElement>(selector: string, root: ParentNode = document) => root.querySelector<T>(selector)!;
+const $$ = <T extends Element = HTMLElement>(selector: string, root: ParentNode = document) => [...root.querySelectorAll<T>(selector)];
+
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mark = (el: Element, on: boolean) => (on ? el.setAttribute('aria-current', 'true') : el.removeAttribute('aria-current'));
+const narrow = matchMedia('(max-width: 819px)');
+const host = $('.stage');
+const stage = (() => {
+  try {
+    return new Stage(host, still);
+  } catch {
+    host.remove();
+    return undefined;
+  }
+})();
+
+const chapters = $$('.chapter').map((el) => ({
+  el,
+  id: el.id,
+  forms: el.dataset.form!.split(',') as FormationName[],
+  ground: el.dataset.ground!,
+  right: el.dataset.side === 'right',
+  title: $('h1, h2', el),
+  steps: $$<HTMLButtonElement>('.devices button', el),
+  nav: el.dataset.nav ?? el.id,
+}));
+type Chapter = (typeof chapters)[number];
+let current: Chapter | undefined;
+let step = -1;
+
+const navLinks = $$<HTMLAnchorElement>('.bar nav a');
+const jobItems = $$('.jobs li');
+
+function stretch(el: HTMLElement, to: number, from?: number) {
+  if (still) return void el.style.setProperty('--w', String(to));
+  animate(el, { '--w': from === undefined ? to : [from, to], ease: spring({ duration: 700, bounce: 0 }) });
+}
+
+const regionFor = (chapter: Chapter): Region => narrow.matches
+  ? { x: 0.5, y: 0.53, w: 0.84, h: 0.8 }
+  : { x: chapter.right ? 0.27 : 0.735, y: 0.53, w: 0.41, h: 0.74 };
+
+function pickStep(chapter: Chapter, index: number) {
+  if (index === step) return;
+  step = index;
+  chapter.steps.forEach((button, i) => {
+    mark(button, i === index);
+    stretch(button, i === index ? Number(button.dataset.width) : 76);
+  });
+}
+
+function enter(chapter: Chapter, form: number) {
+  if (chapter !== current) {
+    current?.el.classList.remove('active');
+    current = chapter;
+    chapter.el.classList.add('active');
+    document.body.dataset.ground = chapter.ground;
+    document.body.dataset.chapter = chapter.id;
+    $('meta[name="theme-color"]').setAttribute('content', getComputedStyle(document.body).getPropertyValue('--ground').trim());
+    step = -1;
+    navLinks.forEach((link) => mark(link, link.hash === `#${chapter.nav}`));
+    stretch(chapter.title, Number(chapter.title.dataset.width), 50);
+  }
+  if (chapter.steps.length) pickStep(chapter, form);
+  stage?.show(chapter.forms[form], regionFor(chapter));
+}
+
+function follow() {
+  const line = innerHeight * (narrow.matches ? 0.7 : 0.55);
+  const chapter = chapters.findLast(({ el }) => el.getBoundingClientRect().top <= line) ?? chapters[0];
+  const box = chapter.el.getBoundingClientRect();
+  const travel = Math.max(1, box.height - innerHeight);
+  const progress = Math.min(0.999, Math.max(0, -box.top / travel));
+  enter(chapter, Math.floor(progress * chapter.forms.length));
+}
+
+chapters.forEach(({ el, steps }) => steps.forEach((button, i) => button.addEventListener('click', () => {
+  const box = el.getBoundingClientRect();
+  window.scrollTo(0, scrollY + box.top + (box.height - innerHeight) * ((i + 0.5) / steps.length));
+})));
+
+const projectList = $('.projects');
+const pullList = $('.pulls');
+github.projects.forEach(({ repo }, i) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = repo.split('/')[1];
+  button.title = repo;
+  button.addEventListener('click', () => selectProject(i));
+  projectList.append(button);
+});
+
+function selectProject(index: number, pull = -1) {
+  selection.project = index;
+  selection.pull = pull;
+  $$('button', projectList).forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+  pullList.replaceChildren(...pulls.flatMap((item, i) => {
+    if (item.project !== index) return [];
+    const row = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = item.url;
+    link.textContent = item.title;
+    mark(link, i === pull);
+    const point = (on: boolean) => () => {
+      selection.pull = on ? i : -1;
+      stage?.repaint();
+    };
+    link.addEventListener('pointerenter', point(true));
+    link.addEventListener('pointerleave', point(false));
+    link.addEventListener('focus', point(true));
+    link.addEventListener('blur', point(false));
+    row.append(link);
+    return [row];
+  }));
+  $('[aria-current]', pullList)?.scrollIntoView({ block: 'nearest' });
+  stage?.repaint();
+}
+selectProject(0);
+
+function selectJob(index: number) {
+  activeJob.index = index;
+  jobItems.forEach((item) => item.toggleAttribute('data-on', Number(item.dataset.job) === index));
+  stage?.repaint();
+}
+jobItems.forEach((item) => {
+  item.addEventListener('pointerenter', () => selectJob(Number(item.dataset.job)));
+  item.addEventListener('click', () => selectJob(Number(item.dataset.job)));
+});
+selectJob(4);
+
+const slider = $<HTMLInputElement>('.slider input');
+slider.addEventListener('input', () => {
+  aversion.lambda = slider.valueAsNumber;
+  $('.slider output').textContent = slider.valueAsNumber.toFixed(2);
+  shapeCurve();
+  stage?.reshape();
+});
+
+const heroTargets: Record<(typeof heroRows)[number], string> = {
+  OPTICS: '#optics', DRIVER: '#drivers', MODEL: '#model', FIXES: '#fixes', WORK: '#work',
+};
+
+function press(tag: number) {
+  if (tag < 0 || !stage) return;
+  if (stage.name === 'phone') $(heroTargets[heroRows[tag]]).scrollIntoView();
+  if (stage.name === 'fixes') selectProject(pulls[tag].project, tag);
+  if (stage.name === 'career') selectJob(tag);
+  if (stage.name === 'keyboard') typeKey(keyAt(tag), stage.seconds);
+}
+
+if (stage) {
+  document.body.classList.add('staged');
+  const clickable: FormationName[] = ['phone', 'fixes', 'career', 'keyboard'];
+  const overText = (event: Event) => (event.target as Element).closest?.('.copy, .bar') !== null;
+  let checked = 0;
+  addEventListener('pointermove', (event) => {
+    if (event.pointerType !== 'mouse') return;
+    const covered = overText(event);
+    if (covered) stage.leave();
+    else stage.point(event.clientX, event.clientY);
+    if (event.timeStamp - checked < 90) return;
+    checked = event.timeStamp;
+    host.classList.toggle('touchable', !covered && clickable.includes(stage.name!) && stage.pick() >= 0);
+  });
+  document.documentElement.addEventListener('pointerleave', () => stage.leave());
+  host.addEventListener('click', (event) => {
+    stage.point(event.clientX, event.clientY);
+    press(stage.pick());
+    if (narrow.matches) setTimeout(() => stage.leave(), 260);
+  });
+  addEventListener('keydown', (event) => {
+    if (stage.name !== 'keyboard' || event.metaKey || event.ctrlKey || event.altKey) return;
+    if (event.key.length !== 1 || (event.key === ' ' && !typing.manual)) return;
+    if (typeKey(event.key, stage.seconds)) event.preventDefault();
+  });
+  document.addEventListener('visibilitychange', () => (document.hidden ? stage.stop() : stage.start()));
+  new ResizeObserver(() => {
+    stage.resize();
+    follow();
+  }).observe(host);
+}
+
+const holds = new ResizeObserver((entries) => entries.forEach(({ target }) => {
+  (target as HTMLElement).style.setProperty('--tall', `${(target as HTMLElement).offsetHeight}px`);
+}));
+$$('.hold').forEach((hold) => holds.observe(hold));
+
+addEventListener('scroll', follow, { passive: true });
+narrow.addEventListener('change', follow);
+document.fonts.ready.then(() => {
+  follow();
+  stage?.start();
+});

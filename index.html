@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Chinmay Jha</title>
+  <meta name="description" content="Chinmay Jha builds software that operates other software: phones, browsers, desktop apps, TVs and mainframes.">
+  <meta property="og:title" content="Chinmay Jha">
+  <meta property="og:description" content="I build software that operates other software.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://chinmayajha.github.io/">
+  <meta property="og:image" content="https://chinmayajha.github.io/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Chinmay Jha, next to a phone built from small tiles">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://chinmayajha.github.io/">
+  <meta name="theme-color" content="#ffb61e">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+</head>
+<body data-ground="marigold">
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="stage" aria-hidden="true"></div>
+
+  <header class="bar">
+    <a class="home" href="#top">Chinmay Jha</a>
+    <nav aria-label="Sections">
+      <a href="#optics">Projects</a>
+      <a href="#work">Work</a>
+      <a href="#hello">Contact</a>
+    </nav>
+  </header>
+
+  <main id="content">
+    <section class="chapter hero" id="top" data-form="phone" data-ground="marigold">
+      <div class="hold"><div class="copy">
+        <h1 data-width="118">Chinmay<br>Jha</h1>
+        <p class="lead">I build software that operates other software: phones, browsers, desktop apps, TVs and mainframes.</p>
+        <ul class="links">
+          <li><a href="https://github.com/chinmayajha">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/chinmayajha/">LinkedIn</a></li>
+          <li><a href="https://x.com/peakchinmayism">X</a></li>
+          <li><a href="mailto:chinmayajha@gmail.com">Email</a></li>
+        </ul>
+      </div></div>
+    </section>
+
+    <section class="chapter screens" id="optics" data-form="testPhone,browser,desktop,television,terminal,bluetooth" data-ground="navy" data-side="right" style="--steps: 6">
+      <div class="hold"><div class="copy">
+        <h2 data-width="96">Optics Framework</h2>
+        <p>An open-source test framework I maintain. One set of keywords covers all of these.</p>
+        <ul class="devices">
+          <li><button type="button" data-width="62">Phones</button></li>
+          <li><button type="button" data-width="104">Browsers</button></li>
+          <li><button type="button" data-width="122">Desktops</button></li>
+          <li><button type="button" data-width="150">TVs</button></li>
+          <li><button type="button" data-width="84">Mainframes</button></li>
+          <li><button type="button" data-width="76">Bluetooth devices</button></li>
+        </ul>
+        <p>More than {{stars}} people have starred it. I have merged {{opticsPulls}} pull requests and written about two in three commits on main since April.</p>
+        <ul class="links">
+          <li><a href="https://optics-framework.org/playground">Run it in your browser</a></li>
+          <li><a href="https://github.com/mozarkai/optics-framework">Source</a></li>
+        </ul>
+      </div></div>
+    </section>
+
+    <section class="chapter screens" id="abilities" data-nav="optics" data-form="fallbacks,suite,pair,sound,popup" data-ground="leaf" style="--steps: 5">
+      <div class="hold"><div class="copy">
+        <h2 data-width="100">What a test can do</h2>
+        <ul class="devices explained">
+          <li><button type="button" data-width="70">Find a button five ways</button>
+            <p>It tries your XPath, text and image in turn, and reads the screen with OCR. If all of them miss, an AI model can step in.</p></li>
+          <li><button type="button" data-width="94">Be written by an agent</button>
+            <p>An AI agent explores the app over MCP, or you describe the flow in a sentence. The saved suite then runs with no model.</p></li>
+          <li><button type="button" data-width="118">Drive many devices</button>
+            <p>One test can read a code on a rider’s phone and type it on the driver’s.</p></li>
+          <li><button type="button" data-width="140">Hear and speak</button>
+            <p>It checks what a device says or plays, talks to a voice assistant and walks through a phone menu.</p></li>
+          <li><button type="button" data-width="82">Close popups, catch crashes</button>
+            <p>Rules close the popups you expect. A crash dialog fails the run, even when every step passed.</p></li>
+        </ul>
+        <ul class="links">
+          <li><a href="https://optics-framework.org/playground/hard-targets">Hard targets</a></li>
+          <li><a href="https://optics-framework.org/docs/">Docs</a></li>
+        </ul>
+      </div></div>
+    </section>
+
+    <section class="chapter" id="drivers" data-nav="optics" data-form="layered" data-ground="sky">
+      <div class="hold"><div class="copy">
+        <h2 data-width="74">appium-xa11y-driver</h2>
+        <p>An Appium driver for native desktop apps on macOS, Linux and Windows. It reads the accessibility tree that the operating system keeps for every window, so a test can press a real button in a real app.</p>
+        <ul class="links">
+          <li><a href="https://www.npmjs.com/package/appium-xa11y-driver">npm</a></li>
+          <li><a href="https://github.com/chinmayajha/appium-xa11y-driver">Source</a></li>
+        </ul>
+      </div></div>
+    </section>
+
+    <section class="chapter" id="airhand" data-nav="optics" data-form="keyboard" data-ground="teal" data-side="right">
+      <div class="hold"><div class="copy">
+        <h2 data-width="140">airhand</h2>
+        <p>A Python library that turns a small USB board into a Bluetooth keyboard and mouse for any phone, computer or TV. Nothing is installed on the device.</p>
+        <ul class="links">
+          <li><a href="https://pypi.org/project/airhand/">PyPI</a></li>
+          <li><a href="https://github.com/chinmayajha/airhand">Source</a></li>
+        </ul>
+      </div></div>
+    </section>
+
+    <section class="chapter" id="model" data-nav="optics" data-form="healing" data-ground="rose">
+      <div class="hold"><div class="copy">
+        <h2 data-width="110">113 of 114</h2>
+        <p>I tuned a 2-billion-parameter model to repair broken locators in UI tests, then broke 114 of them on a real phone. It healed 109 in one step and four more after that.</p>
+        <p>The LoRA changes 0.7% of the weights and runs on one GPU, so screenshots can stay in the building.</p>
+        <ul class="links">
+          <li><a href="https://chinmayajha.github.io/qwen-self-heal/">Results</a></li>
+          <li><a href="https://optics-framework.org/blog/small-model-self-heal">Write-up</a></li>
+          <li><a href="https://github.com/chinmayajha/qwen-self-heal">Source</a></li>
+        </ul>
+      </div></div>
+    </section>
+
+    <section class="chapter" id="fixes" data-nav="optics" data-form="fixes" data-ground="navy" data-side="right">
+      <div class="hold"><div class="copy">
+        <h2 data-width="92">{{pullCount}} merged upstream</h2>
+        <p>Pull requests in {{projectCount}} open-source projects. The Appium maintainers <a href="https://github.com/appium/appium-android/pull/44#issuecomment-7473625361">offered to pay for one</a>.</p>
+        <div class="projects" role="group" aria-label="Projects"></div>
+        <ul class="pulls" aria-live="polite"></ul>
+      </div></div>
+    </section>
+
+    <section class="chapter" id="work" data-form="career" data-ground="marigold">
+      <div class="hold"><div class="copy">
+        <h2 data-width="128">Work</h2>
+        <ol class="jobs">
+          <li data-job="4">
+            <h3>Mozark.AI</h3><p class="role">Product Engineer, July 2026 to now</p>
+            <p>Full-stack work on a low-code test platform: 158 merged pull requests across 10 repositories. I wrote the gateway that runs Optics at scale and the MCP server that lets AI agents drive live devices. I am a co-inventor on a filed patent application for context-aware element resolution in automated testing.</p>
+          </li>
+          <li data-job="3">
+            <h3>Goldman Sachs</h3><p class="role">Summer Analyst, May to July 2026</p>
+            <p>An AI service and a LangGraph testing agent, with Java and Spring Boot services around them.</p>
+          </li>
+          <li data-job="2">
+            <h3>London School of Economics</h3><p class="role">Research Intern, August 2025 to March 2026</p>
+            <p>Research databases of more than 10 million records. DuckDB and Parquet pipelines cut processing time by about 95%.</p>
+          </li>
+          <li data-job="1">
+            <h3>Franklin Templeton</h3><p class="role">Business Excellence Intern, February to April 2025</p>
+            <p>Automated extraction from client query documents, checked against the CRM.</p>
+          </li>
+          <li data-job="0">
+            <h3>FourKites</h3><p class="role">Software Engineering Intern, May to July 2024</p>
+            <p>Twelve language-model automation projects. Four went to production.</p>
+          </li>
+        </ol>
+      </div></div>
+    </section>
+
+    <section class="chapter" id="economics" data-form="curve" data-ground="teal" data-side="right">
+      <div class="hold"><div class="copy">
+        <h2 data-width="82">Economics</h2>
+        <p>I study electronics and economics at BITS Pilani, class of 2027. My thesis asks whether prospect theory explains lottery-like stocks on India’s National Stock Exchange.</p>
+        <p>In that theory a loss hurts more than an equal gain pleases. Tversky and Kahneman put the ratio at 2.25.</p>
+        <label class="slider">Loss aversion <output>2.25</output>
+          <input type="range" min="1" max="3" step="0.05" value="2.25">
+        </label>
+      </div></div>
+    </section>
+
+    <section class="chapter last" id="hello" data-form="pointer" data-ground="marigold">
+      <div class="hold"><div class="copy">
+        <h2 data-width="134">Say hello</h2>
+        <p class="lead"><a href="mailto:chinmayajha@gmail.com">chinmayajha@gmail.com</a></p>
+        <ul class="links">
+          <li><a href="https://github.com/chinmayajha">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/chinmayajha/">LinkedIn</a></li>
+          <li><a href="https://x.com/peakchinmayism">X</a></li>
+          <li><a href="https://dev.to/chinmayajha">dev.to</a></li>
+        </ul>
+      </div></div>
+    </section>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
