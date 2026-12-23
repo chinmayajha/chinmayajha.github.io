@@ -52,7 +52,7 @@ export function watchVisit(root: HTMLElement, { visit, events, points, others }:
 
   const told = events.flatMap((event) => {
     const words = sentence(event, chapterName);
-    return words ? [{ t: event.t, el: make('li', { click: () => seek(event.t) }, make('time', {}, stamp(event.t)), make('span', {}, words)) }] : [];
+    return words ? [{ t: event.t, el: make('li', { click: () => seek(event.type === 'chapter' ? event.t + SCENE_CHANGE : event.t) }, make('time', {}, stamp(event.t)), make('span', {}, words)) }] : [];
   });
   const log = make('ol', { class: 'log' }, ...told.map(({ el }) => el));
 
