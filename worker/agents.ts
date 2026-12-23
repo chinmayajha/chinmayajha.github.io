@@ -173,5 +173,7 @@ export async function readFile(request: Request, env: Env, url: URL) {
   if (page && response.ok && url.pathname !== '/stats') {
     headers.append('link', [`<${page}.md>; rel="alternate"; type="text/markdown"`, `<${SITE}${url.pathname}>; rel="canonical"`, ...discovery].join(', '));
   }
+  const original = url.pathname.match(/^\/([\w-]+)\.md$/)?.[1];
+  if (original && response.ok) headers.append('link', `<${SITE}/${original === 'index' ? '' : original}>; rel="canonical"`);
   return new Response(response.body, { status: response.status, headers });
 }

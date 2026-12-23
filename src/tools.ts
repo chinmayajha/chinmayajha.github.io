@@ -6,7 +6,7 @@ interface Tool {
   annotations: object;
   execute(input: Record<string, string>): Promise<string>;
 }
-interface Registry { registerTool(tool: object): void }
+interface Registry { registerTool(tool: object): unknown }
 
 const text = (path: string) => fetch(path, { headers: { accept: 'text/markdown' } }).then((response) => response.text());
 const input = (name: string, description: string) => ({ type: 'object', properties: { [name]: { type: 'string', description } }, required: [name] });
@@ -27,12 +27,14 @@ const tools: Tool[] = [
   },
 ];
 
-export function offerTools() {
+export async function offerTools() {
   if (location.hostname.endsWith('.github.io')) return;
   const { toolManager } = window as { toolManager?: Registry };
   const { modelContext } = document as { modelContext?: Registry };
   for (const { description, inputSchema, ...tool } of tools) {
-    if (toolManager) toolManager.registerTool({ ...tool, naturalLanguageProperties: { description, inputSchema, outputSchema: { type: 'string' } } });
-    else modelContext?.registerTool({ ...tool, description, inputSchema });
+    try {
+      if (toolManager) await toolManager.registerTool({ ...tool, naturalLanguageProperties: { description, inputSchema, outputSchema: { type: 'string' } } });
+      else await modelContext?.registerTool({ ...tool, description, inputSchema });
+    } catch { /* browsers differ in this new API, and the page works without it */ }
   }
 }
