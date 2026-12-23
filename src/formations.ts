@@ -19,6 +19,9 @@ export interface Formation {
   size: [number, number];
   tilt: [number, number];
   button?: [number, number];
+  stillAt?: number;
+  onTouch?: boolean;
+  reset?: () => void;
   live?: (seconds: number, paint: Paint) => void;
 }
 
@@ -87,7 +90,7 @@ function device({ w, h, bezel, radius, body, depth, tilt, draw, tag, button, sta
 
 const press = (phase: number) => (phase > 0.55 && phase < 0.72 ? -1.1 : phase > 0.22 ? 0.7 : 0);
 
-export const heroRowAt = (sy: number) => {
+const heroRowAt = (sy: number) => {
   const row = Math.floor((sy - 8) / 9);
   return sy >= 8 && row < heroRows.length && (sy - 8) % 9 < 8 ? row : -1;
 };
@@ -114,7 +117,7 @@ const phone = device({
   },
 });
 
-const testPhone = device({
+const appPhone = device({
   w: 30, h: 57, bezel: 2, radius: 5, body: 'white', depth: 3, tilt: [0.14, 0.44], button: [0, -16],
   draw(s, t) {
     const phase = (t / 4.2) % 1;
@@ -188,7 +191,7 @@ const television = device({
     cell(x + col - 1 + (x > 0 ? row : -row) * 0.4, -18.5 - row, 'white', { z: -1 })))),
 });
 
-const screenLines = ['LOGON', '> CHINMAY', 'CICS READY', '> RUN SUITE', '12 PASSED'];
+const screenLines = ['LOGON', '> CHINMAY', 'CICS READY', '> RUN AGENT', '12 ORDERS'];
 const terminal = device({
   w: 58, h: 42, bezel: 4, radius: 5, body: 'mist', depth: 9, tilt: [0.18, 0.5], button: [-6, -11],
   draw(s, t) {
@@ -349,6 +352,7 @@ const layered: Formation = (() => {
     size: [w + 6, h + 8],
     tilt: [-0.5, -0.5],
     button: [16, -11],
+    stillAt: 3.5,
     live(t, paint) {
       const open = 0.5 - 0.5 * Math.cos(Math.min(1, (t % 7) / 2.4) * Math.PI) * (t % 7 < 4.6 ? 1 : Math.cos(((t % 7) - 4.6) / 2.4 * Math.PI));
       for (let i = 0; i < cells.length; i++) paint(i, level.ink[i], level.lift[i] * 3.4 * open);
@@ -391,6 +395,8 @@ const keyboard: Formation = (() => {
     size: [STRIP_W, 40],
     tilt: [-0.36, 0.34],
     button: [20, -15],
+    stillAt: 2.36,
+    reset: () => (typing.manual = false),
     live(t, paint) {
       if (typing.manual && t - typing.at > 6) typing.manual = false;
       const script = 'HELLO PHONE';
@@ -470,6 +476,7 @@ const fixes: Formation = (() => {
   const base = blocks(pulls.length, 9, 5, 1, [-0.4, 0.42], 2.6);
   return {
     ...base,
+    onTouch: true,
     live(_, paint) {
       base.cells.forEach((c, i) => {
         const pull = pulls[c.tag!];
@@ -518,6 +525,7 @@ const career: Formation = (() => {
     cells,
     size: [MONTHS * month, 54],
     tilt: [-0.52, -0.42],
+    onTouch: true,
     live(_, paint) {
       cells.forEach((c, i) => {
         const on = c.tag === activeJob.index;
@@ -542,17 +550,17 @@ const curve: Formation = (() => {
   for (let col = -CURVE_HALF; col <= CURVE_HALF; col++) cells.push(cell(col, CURVE_RISE, 'mist', { z: 1.5, h: 0.4, d: 0.4 }));
   for (let row = -20; row <= 18; row++) cells.push(cell(0, row, 'mist', { z: 1.5, w: 0.4, d: 0.4 }));
   for (const [word, left, top] of [['LOSS', -26, 8], ['GAIN', 11, -2]] as const) {
-    const sign = new Pixels(15, 5);
+    const sign = new Pixels(16, 5);
     sign.clear('ink');
     sign.text(word, 0, 0, 'white');
     sign.ink.forEach((ink, i) => {
-      if (ink === inkIndex.white) cells.push(cell(left + (i % 15), CURVE_RISE + top - Math.floor(i / 15), 'ink', { z: 1.5 }));
+      if (ink === inkIndex.white) cells.push(cell(left + (i % sign.w), CURVE_RISE + top - Math.floor(i / sign.w), 'ink', { z: 1.5 }));
     });
   }
   return { cells, size: [64, 48], tilt: [0.12, 0.3] };
 })();
 
-export function curveHeight(col: number) {
+function curveHeight(col: number) {
   const value = Math.abs(col / CURVE_HALF) ** 0.88 * 9;
   return col < 0 ? -aversion.lambda * value : value;
 }
@@ -582,8 +590,102 @@ const pointer: Formation = (() => {
   return { cells, size: [44, 82], tilt: [0.1, -0.4], button: [-21, 33] };
 })();
 
+export const activeLayer = { index: -1 };
+const LAYER_W = 30;
+const LAYER_D = 14;
+const LAYER_PITCH = 7.6;
+const layers: { ink: Ink; draw: (top: Pixels, seconds: number) => void }[] = [
+  {
+    ink: 'marigold',
+    draw(top, t) {
+      const columns = [[4, 9], [2, 6, 10], [2, 6, 10], [4, 9]];
+      const firing = Math.floor(t * 2.4) % 6;
+      columns.forEach((nodes, i) => nodes.forEach((y) => {
+        if (i < 3) top.rect(5 + i * 7, y, 7, 1, 'ink');
+        top.rect(3 + i * 7, y - 1, 3, 3, i === firing ? 'signal' : 'white');
+      }));
+    },
+  },
+  {
+    ink: 'navy',
+    draw(top, t) {
+      for (let lane = 0; lane < 4; lane++) {
+        const x = Math.floor(t * (7 + lane * 2) + lane * 11) % (LAYER_W + 8) - 6;
+        top.rect(1, 2 + lane * 3, LAYER_W - 2, 1, 'slate');
+        top.rect(x, 2 + lane * 3, 5, 1, lane % 2 ? 'marigold' : 'sky');
+      }
+    },
+  },
+  {
+    ink: 'sky',
+    draw(top, t) {
+      top.rect(2, 1, 26, 11, 'white');
+      top.rect(2, 1, 26, 2, 'ink');
+      top.rect(4, 5, 8, 5, 'marigold');
+      top.rect(15, 5, 11, 1, 'slate');
+      top.rect(15, 7, 7, 1, 'slate');
+      top.rect(15, 9, t % 1.2 < 0.6 ? 8 : 5, 2, 'signal');
+    },
+  },
+  {
+    ink: 'teal',
+    draw(top, t) {
+      const row = Math.floor(t * 1.8) % 4;
+      for (let y = 0; y < 4; y++) {
+        for (let x = 0; x < 5; x++) top.rect(1 + x * 6, 1 + y * 3, 4, 2, y === row ? 'marigold' : 'mist');
+      }
+    },
+  },
+  {
+    ink: 'white',
+    draw(top, t) {
+      const running = 4 + Math.round(3 * Math.sin(t * 0.9));
+      for (let i = 0; i < 8; i++) top.rect(4 + (i % 4) * 6, 2 + Math.floor(i / 4) * 6, 4, 4, i <= running ? 'leaf' : 'mist');
+    },
+  },
+  {
+    ink: 'signal',
+    draw(top, t) {
+      top.rect(9, 3, 12, 7, 'ink');
+      for (let pin = 0; pin < 6; pin++) {
+        top.rect(9 + pin * 2, 1, 1, 2, 'white');
+        top.rect(9 + pin * 2, 10, 1, 2, 'white');
+      }
+      top.rect(12, 5, 2, 2, t % 1 < 0.5 ? 'phosphor' : 'teal');
+    },
+  },
+];
+
+const stack: Formation = (() => {
+  const top = new Pixels(LAYER_W, LAYER_D);
+  const each = LAYER_W * LAYER_D;
+  const cells = layers.flatMap(({ ink }, layer) => Array.from({ length: each }, (_, i) => cell(
+    (i % LAYER_W) - (LAYER_W - 1) / 2,
+    ((layers.length - 1) / 2 - layer) * LAYER_PITCH,
+    ink,
+    { z: Math.floor(i / LAYER_W) - LAYER_D / 2, h: 2.6, tag: layer },
+  )));
+  return {
+    cells,
+    size: [37, 51],
+    tilt: [0.52, -0.5],
+    live(t, paint) {
+      layers.forEach(({ ink, draw }, layer) => {
+        top.clear(ink);
+        draw(top, t);
+        const rest = activeLayer.index < 0 ? 1.4 * Math.sin(t * 1.5 - layer * 0.8) : 0;
+        const out = layer === activeLayer.index ? 9 : rest;
+        for (let i = 0; i < each; i++) {
+          const front = i >= each - LAYER_W;
+          paint(layer * each + i, front ? inkIndex[ink] : top.ink[i], out);
+        }
+      });
+    },
+  };
+})();
+
 export const formations = {
-  phone, testPhone, browser, desktop, television, terminal, bluetooth, layered, keyboard, healing, fixes, career, curve, pointer,
+  phone, stack, appPhone, browser, desktop, television, terminal, bluetooth, layered, keyboard, healing, fixes, career, curve, pointer,
 } satisfies Record<string, Formation>;
 
 export type FormationName = keyof typeof formations;

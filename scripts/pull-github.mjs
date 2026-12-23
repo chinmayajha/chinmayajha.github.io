@@ -20,14 +20,9 @@ const pulls = search.items
 
 const byRepo = Object.groupBy(pulls, (pull) => pull.repo);
 const projects = Object.entries(byRepo)
-  .map(([repo, items]) => ({ repo, pulls: items.sort((a, b) => b.date.localeCompare(a.date)) }))
+  .map(([repo, items]) => ({ repo, pulls: items.sort((a, b) => b.date.localeCompare(a.date)).map(({ title, url }) => ({ title, url })) }))
   .sort((a, b) => b.pulls.length - a.pulls.length || a.repo.localeCompare(b.repo));
 
-const optics = gh('repos/mozarkai/optics-framework');
-const opticsPulls = gh(
-  `search/issues?q=repo:mozarkai/optics-framework+author:${user}+type:pr+is:merged&per_page=1`,
-).total_count;
-
-const data = { stars: optics.stargazers_count, opticsPulls, pullCount: pulls.length, projects };
+const data = { pullCount: pulls.length, projects };
 writeFileSync(new URL('../src/data/github.json', import.meta.url), JSON.stringify(data, null, 2) + '\n');
-console.log(`${data.stars} stars, ${opticsPulls} Optics pulls, ${pulls.length} upstream pulls in ${projects.length} projects`);
+console.log(`${pulls.length} upstream pulls in ${projects.length} projects`);

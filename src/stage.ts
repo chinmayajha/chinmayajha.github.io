@@ -20,6 +20,7 @@ const DISTANCE = 100;
 const MORPH_MS = 1500;
 const TRAVEL = 0.52;
 const STILL_AT = 6.2;
+const SETTLE = 1.5;
 
 const inkRgb = new Float32Array(inks.length * 3);
 inks.forEach((name, i) => new Color(palette[name]).toArray(inkRgb, i * 3));
@@ -64,18 +65,21 @@ export class Stage {
   private height = 1;
   private clock = 0;
   private shownAt = 0;
+  private restAt = 0;
   private last = 0;
   private running = false;
   name?: FormationName;
 
   constructor(private readonly host: HTMLElement, private readonly still: boolean) {
-    this.renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    this.renderer = new WebGLRenderer({ antialias: true, alpha: true });
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = PCFShadowMap;
     host.append(this.renderer.domElement);
 
     const room = new PMREMGenerator(this.renderer);
-    this.scene.environment = room.fromScene(new RoomEnvironment(), 0.04).texture;
+    const studio = new RoomEnvironment();
+    this.scene.environment = room.fromScene(studio, 0.04).texture;
+    studio.dispose();
     this.scene.environmentIntensity = 0.42;
     room.dispose();
 
@@ -93,7 +97,7 @@ export class Stage {
     this.wall.position.z = -13;
 
     this.sun.castShadow = true;
-    this.sun.shadow.mapSize.set(2048, 2048);
+    this.sun.shadow.mapSize.setScalar(host.clientWidth < 820 ? 1024 : 2048);
     this.sun.shadow.bias = -0.0006;
     this.sun.shadow.normalBias = 0.03;
     this.sun.shadow.radius = 5;
@@ -119,7 +123,8 @@ export class Stage {
     this.renderer.setSize(this.width, this.height);
     this.camera.aspect = this.width / this.height;
     this.camera.updateProjectionMatrix();
-    if (this.name) this.place(0);
+    if (!this.name) return;
+    this.place(0);
     if (!this.running) this.render(this.clock);
   }
 
@@ -130,7 +135,7 @@ export class Stage {
     this.renderer.setAnimationLoop((now) => {
       const step = Math.min(0.05, (now - this.last) / 1000);
       this.last = now;
-      this.render(this.clock + step, step);
+      if (this.name && !this.resting) this.render(this.clock + step, step);
     });
   }
 
@@ -143,8 +148,13 @@ export class Stage {
     return this.clock - this.shownAt;
   }
 
-  get canvas() {
-    return this.renderer.domElement;
+  private get resting() {
+    const { live, onTouch } = formations[this.name!] as Formation;
+    return (!live || onTouch) && this.clock > this.restAt;
+  }
+
+  private wake(ms = 0) {
+    this.restAt = Math.max(this.restAt, this.clock + ms / 1000 + SETTLE);
   }
 
   show(name: FormationName, region: Region) {
@@ -157,16 +167,19 @@ export class Stage {
     }
     this.name = name;
     this.shownAt = this.clock;
-    this.aim(formations[name]);
+    const formation: Formation = formations[name];
+    formation.reset?.();
+    this.aim(formation);
     this.morphing?.cancel();
     if (this.still) {
       this.morph.t = 1;
-      this.clock = this.shownAt + STILL_AT;
+      this.clock = this.shownAt + (formation.stillAt ?? STILL_AT);
       this.place(0);
       this.render(this.clock, 10);
       return;
     }
     this.morph.t = 0;
+    this.wake(MORPH_MS);
     this.morphing = animate(this.morph, { t: 1, duration: MORPH_MS, ease: 'linear' });
     this.place(MORPH_MS * 0.85);
   }
@@ -174,22 +187,26 @@ export class Stage {
   reshape() {
     if (!this.name) return;
     this.aim(formations[this.name], false);
-    if (this.still) this.render(this.clock, 10);
+    this.repaint();
   }
 
   repaint() {
+    if (!this.name) return;
+    this.wake();
     if (this.still) this.render(this.clock, 10);
   }
 
   point(clientX: number, clientY: number) {
     const box = this.host.getBoundingClientRect();
     this.pointer.set(((clientX - box.left) / box.width) * 2 - 1, 1 - ((clientY - box.top) / box.height) * 2);
-    this.swayGoal.copy(this.pointer).clampScalar(-1, 1);
+    if (!this.still) this.swayGoal.copy(this.pointer).clampScalar(-1, 1);
+    this.wake();
   }
 
   leave() {
     this.pointer.set(9, 9);
     this.swayGoal.set(0, 0);
+    this.wake();
   }
 
   pick() {
@@ -239,6 +256,7 @@ export class Stage {
       ry: x < 0.45 ? Math.abs(tilt[1]) : x > 0.55 ? -Math.abs(tilt[1]) : tilt[1],
     };
     this.framing?.cancel();
+    this.wake(duration);
     if (duration === 0) Object.assign(this.frame, goal);
     else this.framing = animate(this.frame, { ...goal, duration, ease: 'inOut(3)' });
   }
@@ -267,8 +285,9 @@ export class Stage {
       lens.updateProjectionMatrix();
     }
 
-    const formation = formations[this.name!];
-    formation?.live?.(this.seconds, (i, ink, lift) => {
+    const formation: Formation = formations[this.name!];
+    this.tiles.count = this.morph.t < 1 ? TILE_COUNT : formation.cells.length;
+    formation.live?.(this.seconds, (i, ink, lift) => {
       this.ink[i] = ink;
       this.liftGoal[i] = lift;
     });
@@ -283,7 +302,7 @@ export class Stage {
   private readonly inverse = new Matrix4();
 
   private findPointer() {
-    if (Math.abs(this.pointer.x) > 1 || Math.abs(this.pointer.y) > 1) {
+    if (this.still || Math.abs(this.pointer.x) > 1 || Math.abs(this.pointer.y) > 1) {
       this.local.set(999, 999, 0);
       return;
     }

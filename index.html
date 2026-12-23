@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Chinmay Jha</title>
-  <meta name="description" content="Chinmay Jha builds software that operates other software, from AI models to firmware. Product Engineer at Mozark.AI. BITS Pilani, class of 2027.">
+  <title>Chinmay Jha, AI product engineer</title>
+  <meta name="description" content="Chinmay Jha builds AI products, from the model to the hardware. Product Engineer at Mozark.AI. BITS Pilani, class of 2027.">
   <meta property="og:title" content="Chinmay Jha">
-  <meta property="og:description" content="I build software that operates other software.">
+  <meta property="og:description" content="I build AI products, from the model to the hardware.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://chinmayajha.github.io/">
   <meta property="og:image" content="https://chinmayajha.github.io/share.jpg">
@@ -14,11 +14,24 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Chinmay Jha, next to a phone built from small tiles">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@peakchinmayism">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Chinmay Jha",
+    "url": "https://chinmayajha.github.io/",
+    "jobTitle": "Product Engineer",
+    "worksFor": { "@type": "Organization", "name": "Mozark.AI" },
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "BITS Pilani" },
+    "sameAs": ["https://github.com/chinmayajha", "https://www.linkedin.com/in/chinmayajha/", "https://x.com/peakchinmayism", "https://dev.to/chinmayajha"]
+  }
+  </script>
   <link rel="canonical" href="https://chinmayajha.github.io/">
   <meta name="theme-color" content="#ffb61e">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 </head>
-<body data-ground="marigold">
+<body data-ground="marigold" data-chapter="top">
   <a class="skip" href="#content">Skip to content</a>
   <div class="stage" aria-hidden="true"></div>
 
@@ -35,9 +48,9 @@
     <section class="chapter hero" id="top" data-form="phone" data-ground="marigold">
       <div class="hold"><div class="copy">
         <h1 data-width="118">Chinmay<br>Jha</h1>
-        <p class="lead">I build software that operates other software.</p>
-        <p>It uses phones, computers and TVs the way people do. I work on every layer, from AI models to firmware. Next, I want AI agents to use any app just as reliably.</p>
-        <p>Product Engineer at Mozark.AI. BITS Pilani, class of 2027. <a href="#fixes">{{pullCount}} open-source pull requests merged</a>.</p>
+        <p class="lead">I build AI products, from the model to the hardware.</p>
+        <p>I fine-tune models, let AI agents use real phones and computers, and write the backends, apps and firmware around them. I build with AI agents every day.</p>
+        <p>Product Engineer at <a href="#work">Mozark.AI</a>. Interned at Goldman&nbsp;Sachs and LSE. BITS&nbsp;Pilani, class&nbsp;of&nbsp;2027.</p>
         <ul class="links">
           <li><a href="./Chinmay-Jha-Resume.pdf">Resume</a></li>
           <li><a href="https://github.com/chinmayajha">GitHub</a></li>
@@ -48,10 +61,24 @@
       </div></div>
     </section>
 
-    <section class="chapter screens" id="optics" data-form="testPhone,browser,desktop,television,terminal,bluetooth" data-ground="navy" data-side="right" style="--steps: 6">
+    <section class="chapter" id="stack" data-form="stack" data-ground="rose" data-side="right">
+      <div class="hold"><div class="copy">
+        <h2 data-width="104">From model to firmware</h2>
+        <dl class="layers">
+          <div><dt>AI</dt><dd><a href="#model">LLM fine-tuning</a>, LangGraph agents, and MCP servers that let AI use real devices.</dd></div>
+          <div><dt>Backend</dt><dd>Python and FastAPI, TypeScript and NestJS, Java and Spring Boot.</dd></div>
+          <div><dt>Web</dt><dd>React, TypeScript and Three.js.</dd></div>
+          <div><dt>Data</dt><dd>PostgreSQL, MongoDB, Redis, and DuckDB pipelines for 10&nbsp;million records.</dd></div>
+          <div><dt>Cloud</dt><dd>Kubernetes, Helm and ArgoCD, on AWS and Google Cloud.</dd></div>
+          <div><dt>Devices</dt><dd><a href="#airhand">ESP32 firmware</a> in C.</dd></div>
+        </dl>
+      </div></div>
+    </section>
+
+    <section class="chapter screens" id="optics" data-form="appPhone,browser,desktop,television,terminal,bluetooth" data-ground="navy" data-side="right" style="--steps: 6">
       <div class="hold"><div class="copy">
         <h2 data-width="96">Optics Framework</h2>
-        <p>Mozark’s open-source framework that lets code and AI agents operate real apps. I am a maintainer, and since April 2026 I have written about two of every three commits.</p>
+        <p>With Mozark’s open-source framework, AI agents and code tap, type and read in real apps, as a person does. I am a maintainer, and since April 2026 I have written about two of every three commits.</p>
         <ul class="devices">
           <li><button type="button" data-width="90">Phones</button></li>
           <li><button type="button" data-width="104">Browsers</button></li>
@@ -69,9 +96,9 @@
 
     <section class="chapter" id="model" data-nav="optics" data-form="healing" data-ground="sky">
       <div class="hold"><div class="copy">
-        <h2 data-width="110">113 of 114 buttons found</h2>
-        <p>When an app changes, automation can no longer find its buttons. I tuned a small AI model, <span class="whole">Qwen3.5-2B</span>, to find them again. In a trial with one app on a real phone, it missed one.</p>
-        <p>On screens from 96 apps, tuning raised its score on the harder cases from 78% to 85%. It runs on one GPU, so screenshots can stay in the building.</p>
+        <h2 data-width="92">An AI model that finds moved buttons</h2>
+        <p>When an app changes, software can no longer find its buttons. I fine-tuned a small model, <span class="whole">Qwen3.5-2B</span>, to find them again. On 96 apps kept out of its training, it finds 85% of buttons from their purpose alone, up from 78%.</p>
+        <p>In a trial with one app on a real phone, it found 113 of 114. It runs on one GPU, so screenshots can stay in the building.</p>
         <ul class="links">
           <li><a href="https://chinmayajha.github.io/qwen-self-heal/">Results</a></li>
           <li><a href="https://optics-framework.org/blog/small-model-self-heal">Write-up</a></li>
@@ -83,7 +110,7 @@
     <section class="chapter" id="airhand" data-nav="optics" data-form="keyboard" data-ground="teal" data-side="right">
       <div class="hold"><div class="copy">
         <h2 data-width="140">airhand</h2>
-        <p>A Python library that turns an ESP32 board into a Bluetooth keyboard and mouse that you pair with a phone, computer or TV. Nothing is installed on the device.</p>
+        <p>Your code can type and click on a phone, computer or TV, with nothing installed on it. I wrote the Python library, and the C firmware that turns an ESP32 board into a Bluetooth keyboard and mouse.</p>
         <ul class="links">
           <li><a href="https://pypi.org/project/airhand/">PyPI</a></li>
           <li><a href="https://github.com/chinmayajha/airhand" aria-label="Source of airhand">Source</a></li>
@@ -93,8 +120,8 @@
 
     <section class="chapter" id="drivers" data-nav="optics" data-form="layered" data-ground="marigold">
       <div class="hold"><div class="copy">
-        <h2 data-width="96">An Appium driver for desktops</h2>
-        <p>I wrote appium-xa11y-driver. It lets code press a real button in a real app on macOS, Linux and Windows.</p>
+        <h2 data-width="96">A driver for desktop apps</h2>
+        <p>appium-xa11y-driver lets code press the real buttons in desktop apps on macOS, Linux and Windows. It is built on xa11y, where I have 16 merged pull requests.</p>
         <ul class="links">
           <li><a href="https://www.npmjs.com/package/appium-xa11y-driver">npm</a></li>
           <li><a href="https://github.com/chinmayajha/appium-xa11y-driver" aria-label="Source of the desktop driver">Source</a></li>
@@ -107,8 +134,8 @@
         <h2 data-width="92">{{pullCount}} merged pull requests</h2>
         <p>The maintainers of {{projectCount}} open-source projects accepted them. Three examples:</p>
         <ul class="picks">
-          <li><a href="https://github.com/appium/appium-android/pull/44">Appium</a> could start the wrong Chromedriver on Android when Chrome and the system web view had different versions. The maintainers <a href="https://github.com/appium/appium-android/pull/44#issuecomment-7473625361">offered to pay for the fix</a>.</li>
           <li><a href="https://github.com/xa11y/xa11y/pull/753">xa11y</a> typed the wrong letters on Linux with a French or German keyboard.</li>
+          <li><a href="https://github.com/appium/appium-android/pull/44">Appium</a> could start the wrong Chromedriver on Android when Chrome and the system web view had different versions. The maintainers <a href="https://github.com/appium/appium-android/pull/44#issuecomment-7473625361">offered to pay for the fix</a>.</li>
           <li><a href="https://github.com/pnpm/pnpm/pull/17882">pnpm</a> said “Already up to date” and skipped a runtime that the project had just asked for.</li>
         </ul>
         <select class="projects" aria-label="Project"></select>
@@ -121,7 +148,7 @@
         <h2 data-width="112">Experience</h2>
         <ol class="jobs">
           <li data-job="4">
-            <h3>Mozark.AI</h3><p class="role">Product Engineer, July 2026 to now, Gurugram</p>
+            <h3>Mozark.AI</h3><p class="role">Product Engineer, <span class="whole">July 2026 to now</span>, Gurugram</p>
             <p>I wrote the gateway that runs many Optics sessions at once, and the MCP server that lets AI agents control real devices. I am a co-inventor on a filed patent application for context-aware element resolution.</p>
           </li>
           <li data-job="3">
@@ -138,7 +165,7 @@
           </li>
           <li data-job="0">
             <h3>FourKites</h3><p class="role">Software Engineering Intern, May to July 2024</p>
-            <p>I wrote twelve language-model automation projects. Four were ready for production.</p>
+            <p>I wrote twelve language-model automation projects, including four that were ready for production.</p>
           </li>
         </ol>
       </div></div>
@@ -148,9 +175,9 @@
       <div class="hold"><div class="copy">
         <h2 data-width="104">BITS Pilani</h2>
         <p>A dual degree, 2022 to 2027: BE in Electronics and Communication, and MSc in Economics.</p>
-        <p>My thesis asks whether prospect theory, where a loss hurts more than an equal gain pleases, explains lottery-like stocks in India.</p>
-        <label class="slider"><span>A loss hurts <output>2.25</output>× as much as a gain</span>
-          <input type="range" min="1" max="3" step="0.05" value="2.25">
+        <p>My thesis asks whether prospect theory, where a loss hurts more than an equal gain pleases, explains lottery-like stocks in India. Tversky and Kahneman put the ratio at 2.25.</p>
+        <label class="slider" for="aversion"><span>A loss hurts <output>2.25</output>× as much as a gain</span>
+          <input id="aversion" type="range" min="1" max="3" step="0.05" value="2.25" aria-valuetext="2.25 times">
         </label>
       </div></div>
     </section>
@@ -158,7 +185,7 @@
     <section class="chapter last" id="hello" data-form="pointer" data-ground="marigold">
       <div class="hold"><div class="copy">
         <h2 data-width="134">Say hello</h2>
-        <p class="lead email"><a href="mailto:chinmayajha@gmail.com">chinmayajha@gmail.com</a> <button type="button" class="copy-email">Copy</button></p>
+        <p class="lead email"><a href="mailto:chinmayajha@gmail.com">chinmayajha@gmail.com</a> <button type="button" class="copy-email" aria-live="polite">Copy</button></p>
         <ul class="links">
           <li><a href="./Chinmay-Jha-Resume.pdf">Resume</a></li>
           <li><a href="https://github.com/chinmayajha">GitHub</a></li>

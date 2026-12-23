@@ -4,7 +4,7 @@ import './style.css';
 import { animate, spring } from 'animejs';
 import github from './data/github.json';
 import {
-  activeJob, aversion, heroRows, keyAt, pulls, selection, shapeCurve, typeKey, typing, type FormationName,
+  activeJob, activeLayer, aversion, heroRows, keyAt, pulls, selection, shapeCurve, typeKey, typing, type FormationName,
 } from './formations';
 import { Stage, type Region } from './stage';
 
@@ -20,6 +20,7 @@ const stage = (() => {
     return new Stage(host, still);
   } catch {
     host.remove();
+    document.body.classList.add('flat');
     return undefined;
   }
 })();
@@ -61,6 +62,7 @@ function pickStep(chapter: Chapter, index: number) {
 
 function enter(chapter: Chapter, form: number) {
   if (chapter !== current) {
+    host.classList.remove('touchable');
     current?.el.classList.remove('active');
     current = chapter;
     chapter.el.classList.add('active');
@@ -119,7 +121,7 @@ function selectProject(index: number, pull = -1) {
   selection.project = index;
   selection.pull = pull;
   projectList.value = String(index);
-  sessionStorage.setItem('project', String(index));
+  history.replaceState({ project: index }, '');
   const { repo } = github.projects[index];
   const all = pulls.flatMap((item, i) => (item.project === index ? [i] : []));
   const shown = [...new Set(pull < 0 ? all : [pull, ...all])].slice(0, SHOWN);
@@ -130,7 +132,7 @@ function selectProject(index: number, pull = -1) {
   pullList.replaceChildren(...rows);
   stage?.repaint();
 }
-selectProject(Number(sessionStorage.getItem('project') ?? 0));
+selectProject(github.projects[history.state?.project] ? history.state.project : 0);
 
 function selectJob(index: number) {
   activeJob.index = index;
@@ -143,17 +145,32 @@ jobItems.forEach((item) => {
 });
 selectJob(4);
 
+const layerRows = $$('.layers div');
+function selectLayer(index: number) {
+  activeLayer.index = index;
+  layerRows.forEach((row, i) => row.toggleAttribute('data-on', i === index));
+  stage?.repaint();
+}
+layerRows.forEach((row, i) => {
+  row.addEventListener('pointerenter', () => selectLayer(i));
+  row.addEventListener('focusin', () => selectLayer(i));
+  row.addEventListener('click', () => selectLayer(i));
+});
+
 const copyEmail = $<HTMLButtonElement>('.copy-email');
+let copied = 0;
 copyEmail.addEventListener('click', async () => {
-  await navigator.clipboard.writeText('chinmayajha@gmail.com');
-  copyEmail.textContent = 'Copied';
-  setTimeout(() => (copyEmail.textContent = 'Copy'), 2000);
+  const done = await navigator.clipboard?.writeText('chinmayajha@gmail.com').then(() => true, () => false);
+  copyEmail.textContent = done ? 'Copied' : 'Not copied';
+  clearTimeout(copied);
+  copied = window.setTimeout(() => (copyEmail.textContent = 'Copy'), 2000);
 });
 
 const slider = $<HTMLInputElement>('.slider input');
 slider.addEventListener('input', () => {
   aversion.lambda = slider.valueAsNumber;
   $('.slider output').textContent = slider.valueAsNumber.toFixed(2);
+  slider.setAttribute('aria-valuetext', `${slider.valueAsNumber.toFixed(2)} times`);
   shapeCurve();
   stage?.reshape();
 });
@@ -167,17 +184,19 @@ function press(tag: number) {
   if (stage.name === 'phone') $(heroTargets[heroRows[tag]]).scrollIntoView();
   if (stage.name === 'fixes') selectProject(pulls[tag].project, tag);
   if (stage.name === 'career') selectJob(tag);
-  if (stage.name === 'keyboard') typeKey(keyAt(tag), stage.seconds);
+  if (stage.name === 'stack') selectLayer(tag);
+  if (stage.name === 'keyboard' && typeKey(keyAt(tag), stage.seconds)) stage.repaint();
 }
 
 if (stage) {
   document.body.classList.add('staged');
-  const clickable: FormationName[] = ['phone', 'fixes', 'career', 'keyboard'];
+  const clickable: FormationName[] = ['phone', 'stack', 'fixes', 'career', 'keyboard'];
   const overText = (event: Event) => (event.target as Element).closest?.('.copy, .bar') !== null;
   let checked = 0;
   addEventListener('pointermove', (event) => {
     if (event.pointerType !== 'mouse') return;
     const covered = overText(event);
+    if (covered) host.classList.remove('touchable');
     if (covered) stage.leave();
     else stage.point(event.clientX, event.clientY);
     if (event.timeStamp - checked < 90) return;
@@ -193,8 +212,11 @@ if (stage) {
   addEventListener('keydown', (event) => {
     if (stage.name !== 'keyboard' || event.metaKey || event.ctrlKey || event.altKey) return;
     if (event.key.length !== 1 || (event.key === ' ' && !typing.manual)) return;
-    if (typeKey(event.key, stage.seconds)) event.preventDefault();
+    if (!typeKey(event.key, stage.seconds)) return;
+    event.preventDefault();
+    stage.repaint();
   });
+  stage.start();
   document.addEventListener('visibilitychange', () => (document.hidden ? stage.stop() : stage.start()));
   new ResizeObserver(() => {
     stage.resize();
@@ -209,7 +231,5 @@ $$('.hold').forEach((hold) => holds.observe(hold));
 
 addEventListener('scroll', follow, { passive: true });
 narrow.addEventListener('change', follow);
-document.fonts.ready.then(() => {
-  follow();
-  stage?.start();
-});
+document.fonts.ready.then(follow);
+follow();
