@@ -24,7 +24,7 @@ export interface Formation {
 
 export const TILE_COUNT = 2600;
 
-export const heroRows = ['OPTICS', 'DRIVER', 'MODEL', 'FIXES', 'WORK'] as const;
+export const heroRows = ['WORK', 'STUDY', 'TESTS', 'MODEL', 'FIXES'] as const;
 const heroInks: Ink[] = ['sky', 'rose', 'white', 'marigold', 'mist'];
 
 const cell = (x: number, y: number, ink: Ink, extra: Partial<Cell> = {}): Cell => ({
@@ -664,9 +664,15 @@ const career: Formation = (() => {
       }
     }
   });
+  const years = new Pixels(Math.ceil(MONTHS * month), 5);
+  years.clear('ink');
+  for (const [label, from] of [['2025', 8], ['2026', 20]] as const) years.text(label, Math.round(from * month), 0, 'white');
+  years.ink.forEach((ink, i) => {
+    if (ink === inkIndex.white) cells.push(cell(left + (i % years.w), -16 - Math.floor(i / years.w), 'ink'));
+  });
   return {
     cells,
-    size: [MONTHS * month, 38],
+    size: [MONTHS * month, 46],
     tilt: [-0.52, -0.42],
     live(_, paint) {
       cells.forEach((c, i) => {

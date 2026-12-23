@@ -55,7 +55,7 @@ function pickStep(chapter: Chapter, index: number) {
   step = index;
   chapter.steps.forEach((button, i) => {
     mark(button, i === index);
-    stretch(button, i === index ? Number(button.dataset.width) : 76);
+    stretch(button, i === index ? Number(button.dataset.width) : 66);
   });
 }
 
@@ -89,43 +89,48 @@ chapters.forEach(({ el, steps }) => steps.forEach((button, i) => button.addEvent
   window.scrollTo(0, scrollY + box.top + (box.height - innerHeight) * ((i + 0.5) / steps.length));
 })));
 
-const projectList = $('.projects');
+const projectList = $<HTMLSelectElement>('.projects');
 const pullList = $('.pulls');
-github.projects.forEach(({ repo }, i) => {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.textContent = repo.split('/')[1];
-  button.title = repo;
-  button.addEventListener('click', () => selectProject(i));
-  projectList.append(button);
-});
+const SHOWN = 4;
+projectList.append(...github.projects.map(({ repo, pulls: merged }, i) => new Option(`${repo.split('/')[1]} (${merged.length})`, String(i))));
+projectList.addEventListener('change', () => selectProject(Number(projectList.value)));
 
-function selectProject(index: number, pull = -1) {
-  selection.project = index;
-  selection.pull = pull;
-  $$('button', projectList).forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
-  pullList.replaceChildren(...pulls.flatMap((item, i) => {
-    if (item.project !== index) return [];
-    const row = document.createElement('li');
-    const link = document.createElement('a');
-    link.href = item.url;
-    link.textContent = item.title;
-    mark(link, i === pull);
+function pullRow(text: string, href: string, index = -1) {
+  const row = document.createElement('li');
+  const link = document.createElement('a');
+  link.href = href;
+  link.textContent = text;
+  if (index >= 0) {
+    mark(link, index === selection.pull);
     const point = (on: boolean) => () => {
-      selection.pull = on ? i : -1;
+      selection.pull = on ? index : -1;
       stage?.repaint();
     };
     link.addEventListener('pointerenter', point(true));
     link.addEventListener('pointerleave', point(false));
     link.addEventListener('focus', point(true));
     link.addEventListener('blur', point(false));
-    row.append(link);
-    return [row];
-  }));
-  $('[aria-current]', pullList)?.scrollIntoView({ block: 'nearest' });
+  }
+  row.append(link);
+  return row;
+}
+
+function selectProject(index: number, pull = -1) {
+  selection.project = index;
+  selection.pull = pull;
+  projectList.value = String(index);
+  sessionStorage.setItem('project', String(index));
+  const { repo } = github.projects[index];
+  const all = pulls.flatMap((item, i) => (item.project === index ? [i] : []));
+  const shown = [...new Set(pull < 0 ? all : [pull, ...all])].slice(0, SHOWN);
+  const rows = shown.map((i) => pullRow(pulls[i].title, pulls[i].url, i));
+  if (all.length > SHOWN) {
+    rows.push(pullRow(`All ${all.length} on GitHub`, `https://github.com/${repo}/pulls?q=is%3Apr+is%3Amerged+author%3Achinmayajha`));
+  }
+  pullList.replaceChildren(...rows);
   stage?.repaint();
 }
-selectProject(0);
+selectProject(Number(sessionStorage.getItem('project') ?? 0));
 
 function selectJob(index: number) {
   activeJob.index = index;
@@ -138,6 +143,13 @@ jobItems.forEach((item) => {
 });
 selectJob(4);
 
+const copyEmail = $<HTMLButtonElement>('.copy-email');
+copyEmail.addEventListener('click', async () => {
+  await navigator.clipboard.writeText('chinmayajha@gmail.com');
+  copyEmail.textContent = 'Copied';
+  setTimeout(() => (copyEmail.textContent = 'Copy'), 2000);
+});
+
 const slider = $<HTMLInputElement>('.slider input');
 slider.addEventListener('input', () => {
   aversion.lambda = slider.valueAsNumber;
@@ -147,7 +159,7 @@ slider.addEventListener('input', () => {
 });
 
 const heroTargets: Record<(typeof heroRows)[number], string> = {
-  OPTICS: '#optics', DRIVER: '#drivers', MODEL: '#model', FIXES: '#fixes', WORK: '#work',
+  WORK: '#work', STUDY: '#economics', TESTS: '#optics', MODEL: '#model', FIXES: '#fixes',
 };
 
 function press(tag: number) {
