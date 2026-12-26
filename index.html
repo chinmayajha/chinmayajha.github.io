@@ -103,6 +103,16 @@
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 </head>
 <body data-ground="marigold" data-chapter="top">
+  <script>
+    (() => {
+      const gl = document.createElement('canvas').getContext('webgl2');
+      const chip = gl?.getExtension('WEBGL_debug_renderer_info');
+      window.gpu = gl ? String(gl.getParameter(chip ? chip.UNMASKED_RENDERER_WEBGL : gl.RENDERER)) : 'none';
+      gl?.getExtension('WEBGL_lose_context')?.loseContext();
+      const slow = /^none$|swiftshader|basic render|llvmpipe|softpipe/i.test(window.gpu);
+      document.body.classList.add(slow || new URLSearchParams(location.search).has('flat') ? 'flat' : 'staged');
+    })();
+  </script>
   <a class="skip" href="#content">Skip to content</a>
   <div class="stage" aria-hidden="true"></div>
 

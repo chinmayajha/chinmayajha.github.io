@@ -182,7 +182,7 @@ export function watchVisit(root: HTMLElement, { visit, events, points, others }:
     fit();
     return new Promise<void>((done) => {
       frame.addEventListener('load', () => done(), { once: true });
-      frame.src = '/?watch';
+      frame.src = info.flat ? '/?watch&flat' : '/?watch';
     });
   }
 

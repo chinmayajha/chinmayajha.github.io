@@ -1,4 +1,5 @@
 type Data = Record<string, unknown>;
+declare global { interface Window { gpu: string } }
 
 const HOVER_MS = 600;
 const SAMPLE_MS = 100;
@@ -91,7 +92,7 @@ function watchPointer() {
     const el = target.closest(control);
     const at = { t: now(), x: event.clientX, y: event.clientY };
     track('click', {
-      on: el ? label(el) || el.tagName.toLowerCase() : target.closest('.stage') ? '3D picture' : label(target),
+      on: el ? label(el) || label(el.closest('label') ?? el) || el.tagName.toLowerCase() : target.closest('.stage') ? '3D picture' : target.closest('.copy') ? label(target) : 'empty space',
       href: el instanceof HTMLAnchorElement ? el.href : undefined,
       dead: !el && !target.closest('.stage'),
       x: event.clientX, y: event.clientY, id: chapter,
@@ -132,10 +133,15 @@ function watchPage() {
   addEventListener('copy', () => track('copy', { text: String(getSelection()).slice(0, 300) }));
   addEventListener('contextmenu', (event) => track('menu', { on: label(event.target as Element) }));
   addEventListener('beforeprint', () => track('print'));
-  addEventListener('resize', throttled(() => track('resize', { w: innerWidth, h: innerHeight })));
+  let width = innerWidth;
+  addEventListener('resize', throttled(() => {
+    if (innerWidth === width && navigator.maxTouchPoints) return;
+    width = innerWidth;
+    track('resize', { w: innerWidth, h: innerHeight });
+  }));
   addEventListener('error', (event) => track('error', { text: String(event.message).slice(0, 300), at: `${event.filename}:${event.lineno}` }));
   addEventListener('unhandledrejection', (event) => track('error', { text: String(event.reason).slice(0, 300) }));
-  document.querySelector('.stage canvas')?.addEventListener('webglcontextlost', () => track('error', { text: '3D picture lost' }));
+  document.querySelector('.stage')?.addEventListener('webglcontextlost', () => track('error', { text: '3D picture lost' }), { capture: true });
   for (const type of ['pointerdown', 'pointermove', 'keydown', 'scroll']) {
     addEventListener(type, () => (lastInput = now()), { passive: true });
   }
@@ -179,16 +185,13 @@ function watchSpeed() {
 
 function describe(): Data {
   const nav = navigator as Navigator & { deviceMemory?: number; connection?: { effectiveType?: string; saveData?: boolean } };
-  const canvas = document.querySelector<HTMLCanvasElement>('.stage canvas');
-  const gl = canvas?.getContext('webgl2');
-  const chip = gl?.getExtension('WEBGL_debug_renderer_info');
   const [page] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
   return {
     url: location.href, ref: document.referrer, before, how: page?.type,
     w: innerWidth, h: innerHeight, screen: `${screen.width}x${screen.height}`, dpr: devicePixelRatio, room: document.documentElement.scrollHeight,
     touch: nav.maxTouchPoints, languages: nav.languages?.join(', '), zone: Intl.DateTimeFormat().resolvedOptions().timeZone,
     cores: nav.hardwareConcurrency, memory: nav.deviceMemory, network: nav.connection?.effectiveType, saver: nav.connection?.saveData,
-    gpu: gl ? String(gl.getParameter(chip?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER)) : 'none', dark: matchMedia('(prefers-color-scheme: dark)').matches,
+    gpu: window.gpu, flat: document.body.classList.contains('flat'), dark: matchMedia('(prefers-color-scheme: dark)').matches,
     still: matchMedia('(prefers-reduced-motion: reduce)').matches, automated: navigator.webdriver,
   };
 }

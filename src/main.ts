@@ -6,7 +6,7 @@ import github from './data/github.json';
 import {
   activeJob, activeLayer, aversion, heroRows, keyAt, pulls, selection, shapeCurve, typeKey, typing, type FormationName,
 } from './formations';
-import { Stage, type Region } from './stage';
+import type { Region, Stage } from './stage';
 import { startTracking, track, trackChapter } from './track';
 import { offerTools } from './tools';
 
@@ -17,15 +17,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mark = (el: Element, on: boolean) => (on ? el.setAttribute('aria-current', 'true') : el.removeAttribute('aria-current'));
 const narrow = matchMedia('(max-width: 819px)');
 const host = $('.stage');
-const stage = (() => {
-  try {
-    return new Stage(host, still);
-  } catch {
-    host.remove();
-    document.body.classList.add('flat');
-    return undefined;
-  }
-})();
+let stage: Stage | undefined;
 
 const chapters = $$('.chapter').map((el) => ({
   el,
@@ -209,8 +201,15 @@ function press(tag: number) {
   }
 }
 
-if (stage) {
-  document.body.classList.add('staged');
+function flatten() {
+  host.remove();
+  document.body.classList.replace('staged', 'flat');
+}
+
+async function raise() {
+  const { Stage } = await import('./stage');
+  const scene = new Stage(host, still);
+  stage = scene;
   const clickable: FormationName[] = ['phone', 'stack', 'fixes', 'career', 'keyboard'];
   const overText = (event: Event) => (event.target as Element).closest?.('.copy, .bar') !== null;
   let checked = 0;
@@ -218,37 +217,37 @@ if (stage) {
     if (event.pointerType !== 'mouse') return;
     const covered = overText(event);
     if (covered) host.classList.remove('touchable');
-    if (covered) stage.leave();
-    else stage.point(event.clientX, event.clientY);
+    if (covered) scene.leave();
+    else scene.point(event.clientX, event.clientY);
     if (event.timeStamp - checked < 90) return;
     checked = event.timeStamp;
-    host.classList.toggle('touchable', !covered && clickable.includes(stage.name!) && stage.pick() >= 0);
+    host.classList.toggle('touchable', !covered && clickable.includes(scene.name!) && scene.pick() >= 0);
   });
-  document.documentElement.addEventListener('pointerleave', () => stage.leave());
+  document.documentElement.addEventListener('pointerleave', () => scene.leave());
   host.addEventListener('click', (event) => {
-    stage.point(event.clientX, event.clientY);
-    press(stage.pick());
-    if (narrow.matches) setTimeout(() => stage.leave(), 260);
+    scene.point(event.clientX, event.clientY);
+    press(scene.pick());
+    if (narrow.matches) setTimeout(() => scene.leave(), 260);
   });
   addEventListener('keydown', (event) => {
-    if (stage.name !== 'keyboard' || event.metaKey || event.ctrlKey || event.altKey) return;
+    if (scene.name !== 'keyboard' || event.metaKey || event.ctrlKey || event.altKey) return;
     if (event.key.length !== 1 || (event.key === ' ' && !typing.manual)) return;
-    if (!typeKey(event.key, stage.seconds)) return;
+    if (!typeKey(event.key, scene.seconds)) return;
     track('key', { k: event.key.toUpperCase() });
     event.preventDefault();
-    stage.repaint();
+    scene.repaint();
   });
-  stage.start();
-  document.addEventListener('visibilitychange', () => (document.hidden ? stage.stop() : stage.start()));
+  scene.start();
+  document.addEventListener('visibilitychange', () => (document.hidden ? scene.stop() : scene.start()));
   new ResizeObserver(() => {
-    stage.resize();
+    scene.resize();
     follow();
   }).observe(host);
 }
 
-const holds = new ResizeObserver((entries) => entries.forEach(({ target }) => {
+const holds = new ResizeObserver((entries) => requestAnimationFrame(() => entries.forEach(({ target }) => {
   (target as HTMLElement).style.setProperty('--tall', `${(target as HTMLElement).offsetHeight}px`);
-}));
+})));
 $$('.hold').forEach((hold) => holds.observe(hold));
 
 addEventListener('scroll', follow, { passive: true });
@@ -257,3 +256,5 @@ document.fonts.ready.then(follow);
 follow();
 startTracking();
 offerTools();
+if (document.body.classList.contains('flat')) flatten();
+else requestAnimationFrame(() => setTimeout(() => raise().catch(flatten)));
