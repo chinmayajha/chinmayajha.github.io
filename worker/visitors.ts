@@ -17,7 +17,10 @@ export function isMachine(agent: string, info: Record<string, unknown> = {}) {
   const gpu = String(info.gpu);
   const [width, height] = String(info.screen).split('x').map(Number);
   const phone = /iphone|ipad|android/i.test(agent);
-  const largerThanScreen = !phone && info.dpr === 1 && (Number(info.w) > width || Number(info.h) >= height);
+  // Firefox can hide the real screen, time zone and graphics chip to protect privacy.
+  const firefox = /firefox/i.test(agent);
+  const fullScreenLinux = !firefox && /linux/i.test(agent) && Number(info.h) === height;
+  const largerThanScreen = !phone && info.dpr === 1 && (Number(info.w) > width || Number(info.h) > height || fullScreenLinux);
   const desktopChipInPhone = phone && /intel|geforce|radeon/i.test(gpu);
-  return /swiftshader/i.test(gpu) || (gpu === 'none' && info.zone === 'UTC') || largerThanScreen || desktopChipInPhone;
+  return /swiftshader/i.test(gpu) || (!firefox && gpu === 'none' && info.zone === 'UTC') || largerThanScreen || desktopChipInPhone;
 }
