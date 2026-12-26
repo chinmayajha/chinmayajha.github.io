@@ -254,6 +254,7 @@ addEventListener('scroll', follow, { passive: true });
 narrow.addEventListener('change', follow);
 document.fonts.ready.then(follow);
 follow();
+document.body.classList.add('running');
 startTracking();
 offerTools();
 if (document.body.classList.contains('flat')) flatten();

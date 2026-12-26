@@ -58,8 +58,8 @@ main { position: relative; z-index: 1; pointer-events: none; }
 [data-side="right"] .hold { justify-content: flex-end; }
 
 @media (min-width: 820px) {
-  .staged .copy { transition: opacity .35s; }
-  .staged .chapter:not(.active) .copy { opacity: 0; }
+  .staged.running .copy { transition: opacity .35s; }
+  .staged.running .chapter:not(.active) .copy { opacity: 0; }
 }
 
 h1, h2, .devices button {
