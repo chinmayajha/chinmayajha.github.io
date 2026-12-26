@@ -11,8 +11,8 @@ interface Visit {
 type Overview = Record<string, Row[]> & {
   totals: [{ visits: number; visitors: number; seen: number; depth: number; live: number; again: number }];
   actions: [{ resume: number; email: number; rage: number }];
-  speed: [{ server: number; first: number; lcp: number; slowest: number; cls: number }];
-  frames: [{ fps: number; lowest: number }];
+  speed: { server: number; first: number; lcp: number; slowest: number }[];
+  frames: { fps: number }[];
   recent: Visit[];
 };
 type Child = Node | string | number | null | undefined;
@@ -36,6 +36,10 @@ export function make(tag: string, props: Record<string, unknown> = {}, ...childr
 }
 
 const number = (value: number | null) => Math.round(value ?? 0).toLocaleString('en');
+function middle(values: number[]) {
+  const sorted = values.filter((value) => value > 0).sort((a, b) => a - b);
+  return sorted[Math.floor(sorted.length / 2)];
+}
 export const clock = (seconds: number) => (seconds < 60 ? `${Math.round(seconds)} s` : `${Math.floor(seconds / 60)} min ${Math.round(seconds % 60)} s`);
 const when = (ms: number) => new Date(ms).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 
@@ -120,8 +124,7 @@ async function showOverview() {
   if (!data) return;
   const [totals] = data.totals;
   const [actions] = data.actions;
-  const [speed] = data.speed;
-  const [frames] = data.frames;
+  const fps = data.frames.map((row) => row.fps);
   const tile = (value: string, label: string) => make('div', {}, make('b', {}, value), make('span', {}, label));
   const ordered = (rows: Row[]) => chapters.flatMap(([id]) => rows.filter((row) => row.name === id));
   const asChapter = (row: Row) => chapterName(row.name);
@@ -150,10 +153,10 @@ async function showOverview() {
       rank('Typed on the 3D keyboard', data.typed), rank('Text copied', data.copied),
       rank('Devices', data.devices), rank('Window sizes', data.screens), rank('Graphics chips', data.graphics), rank('Languages', data.languages),
       rank('Speed', [
-        { name: 'Server answered', n: speed.server }, { name: 'First text shown', n: speed.first }, { name: 'Page looked complete', n: speed.lcp },
-        { name: 'Slowest reaction to a click', n: speed.slowest },
-      ].filter((row) => row.n !== null), (row) => `${number(row.n)} ms`),
-      frames.fps ? rank('Frames each second', [{ name: 'Average', n: frames.fps }, { name: 'Lowest', n: frames.lowest }]) : null,
+        { name: 'Server answered', n: middle(data.speed.map((row) => row.server)) }, { name: 'First text shown', n: middle(data.speed.map((row) => row.first)) },
+        { name: 'Page looked complete', n: middle(data.speed.map((row) => row.lcp)) }, { name: 'Slowest reaction to a click', n: middle(data.speed.map((row) => row.slowest)) },
+      ].filter((row) => row.n), (row) => `${number(row.n)} ms`),
+      fps.length ? rank('Frames each second', [{ name: 'Usual', n: middle(fps) }, { name: 'Lowest', n: Math.min(...fps) }]) : null,
       rank('Errors', [...data.errors, ...(actions.rage ? [{ name: 'Angry repeated clicks', n: actions.rage }] : [])]),
       rank('Files opened', data.files), rank('Bots and link previews', data.bots), rank('Pages not found', data.missing)));
 }

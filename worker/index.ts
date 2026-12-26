@@ -1,5 +1,6 @@
 import { answerMcp, answerSearch, readFile, tooMany } from './agents';
 import { readClicks, readOverview, readVisit } from './read';
+import { botName, isMachine } from './visitors';
 
 export interface Env {
   ASSETS: Fetcher;
@@ -25,15 +26,6 @@ const MAX_BODY = 65_536;
 const MAX_EVENTS = 300;
 const MAX_DATA = 1500;
 const YEAR = 31_536_000;
-
-const bots: [RegExp, string][] = [
-  [/linkedinbot/i, 'LinkedIn'], [/slack/i, 'Slack'], [/whatsapp/i, 'WhatsApp'], [/twitterbot/i, 'X'], [/telegrambot/i, 'Telegram'],
-  [/discordbot/i, 'Discord'], [/facebookexternalhit|meta-external/i, 'Meta'], [/skypeuripreview|teams/i, 'Microsoft Teams'],
-  [/googlebot|google-/i, 'Google'], [/bingbot/i, 'Bing'], [/gptbot|chatgpt|oai-search/i, 'ChatGPT'], [/claude/i, 'Claude'],
-  [/perplexity/i, 'Perplexity'], [/applebot/i, 'Apple'], [/headlesschrome/i, 'Automated browser'],
-  [/bot|crawl|spider|preview|curl|wget|python|axios|node|go-http|downloader|scan/i, 'Other bot'],
-];
-const botName = (agent: string) => (agent ? bots.find(([pattern]) => pattern.test(agent))?.[1] : 'Other bot');
 
 const browsers: [RegExp, string][] = [
   [/edg/i, 'Edge'], [/opr\//i, 'Opera'], [/samsungbrowser/i, 'Samsung Internet'], [/firefox|fxios/i, 'Firefox'],
@@ -88,7 +80,7 @@ async function collect(request: Request, env: Env) {
       source = coalesce(source, ?9), device = coalesce(device, ?14), info = coalesce(info, ?17)
   `).bind(
     batch.visit, batch.visitor, at, whole(batch.seen, 86_400), whole(batch.depth, 100), text(batch.chapter, 40),
-    Number(Boolean(batch.own)), Number(Boolean(info?.automated) || botName(agent) !== undefined), info ? sourceOf(info) : null,
+    Number(Boolean(batch.own)), Number(isMachine(agent, info)), info ? sourceOf(info) : null,
     text(country), text(region), text(city), text(asOrganization),
     info ? (width < 600 ? 'Phone' : Number(info.touch) > 1 && width < 1100 ? 'Tablet' : 'Laptop') : null,
     match(browsers, agent), match(systems, agent), info ? text(JSON.stringify({ ...info, agent }), 4000) : null,
