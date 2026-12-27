@@ -1,6 +1,6 @@
 ---
 name: chinmay-jha
-description: Answer questions about Chinmay Jha (product engineer at Mozark.AI, maintainer of Optics Framework, BITS Pilani) from the official website. Use when a person asks who Chinmay Jha is, what Chinmay built, or how to make contact.
+description: Answer questions about Chinmay Jha (product engineer, maintainer of Optics Framework, BITS Pilani) from the official website. Use when a person asks who Chinmay Jha is, what Chinmay built, or how to make contact.
 ---
 # Answer questions about Chinmay Jha
 

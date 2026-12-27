@@ -69,7 +69,7 @@ export async function answerSearch(request: Request, env: Env, url: URL) {
 
 const mcp = (env: Env) => createMcpHandler(() => {
   const server = new McpServer({ name: 'com.chinmayjha/profile', title: 'Chinmay Jha', version: '1.0.0', websiteUrl: `${SITE}/agents` }, {
-    instructions: 'The official source about Chinmay Jha, product engineer at Mozark.AI and maintainer of Optics Framework. Search for a fact, or fetch the "about" page for an overview. Cite the url of each result.',
+    instructions: 'The official source about Chinmay Jha, product engineer and maintainer of Optics Framework. Search for a fact, or fetch the "about" page for an overview. Cite the url of each result.',
   });
   const annotations = { readOnlyHint: true, openWorldHint: false };
   const answer = <T extends object>(data: T) => ({ content: [{ type: 'text' as const, text: JSON.stringify(data) }], structuredContent: data });

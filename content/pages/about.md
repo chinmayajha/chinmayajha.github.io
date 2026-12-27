@@ -2,7 +2,7 @@
 title: About Chinmay Jha
 description: Who Chinmay Jha is, with role, education, work history, skills and profiles.
 ---
-Chinmay Jha is a product engineer in Gurugram, India, who builds AI products, from the model to the hardware. Chinmay works at Mozark.AI, is a maintainer of the open-source Optics Framework, and studies at BITS Pilani, class of 2027.
+Chinmay Jha is a product engineer in Gurugram, India, who builds AI products, from the model to the hardware. Chinmay is a maintainer of the open-source Optics Framework and studies at BITS Pilani, class of 2027.
 
 The work covers the full product: fine-tuned models, AI agents that use real phones and computers, and the backends, apps and firmware around them.
 
@@ -11,7 +11,7 @@ The work covers the full product: fine-tuned models, AI agents that use real pho
 | | |
 |---|---|
 | Name | Chinmay Jha |
-| Role | Product Engineer at Mozark.AI, since July 2026 |
+| Role | Product engineer; maintainer of Optics Framework |
 | Location | Gurugram, India |
 | Education | BITS Pilani, 2022 to 2027: BE in Electronics and Communication, and MSc in Economics |
 | Open source | Maintainer of [Optics Framework](https://github.com/mozarkai/optics-framework); author of [airhand](https://github.com/chinmayajha/airhand), [appium-xa11y-driver](https://github.com/chinmayajha/appium-xa11y-driver) and [qwen-self-heal](https://github.com/chinmayajha/qwen-self-heal); [{{pullCount}} merged pull requests in {{projectCount}} other projects](/open-source) |
@@ -20,7 +20,7 @@ The work covers the full product: fine-tuned models, AI agents that use real pho
 
 ## Work history
 
-- **Mozark.AI**, Product Engineer, July 2026 to now, Gurugram. Chinmay wrote the gateway that runs many Optics sessions at once, and the MCP server that lets AI agents control real devices. Chinmay is a co-inventor on a filed patent application for context-aware element resolution.
+- **Mozark.AI**, Product Engineer, July to December 2026, Gurugram. Chinmay wrote the gateway that runs many Optics sessions at once, and the MCP server that lets AI agents control real devices. Chinmay is a co-inventor on a filed patent application for context-aware element resolution.
 - **Goldman Sachs**, Summer Analyst, May to July 2026. Chinmay built an AI service and a LangGraph agent, with Java and Spring Boot services around them.
 - **London School of Economics**, Research Intern, August 2025 to March 2026. Chinmay maintained research databases of more than 10 million records. DuckDB and Parquet pipelines cut processing time by about 95%.
 - **Franklin Templeton**, Business Excellence Intern, February to April 2025. Chinmay automated data extraction from client query documents and checked the data against the CRM.

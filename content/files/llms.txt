@@ -1,6 +1,6 @@
 # Chinmay Jha
 
-> Chinmay Jha is a product engineer in Gurugram, India, who builds AI products, from the model to the hardware: fine-tuned models, AI agents that use real phones and computers, and the backends, apps and firmware around them. Product Engineer at Mozark.AI, maintainer of the open-source Optics Framework, and BITS Pilani class of 2027. Earlier: Goldman Sachs, London School of Economics, Franklin Templeton and FourKites.
+> Chinmay Jha is a product engineer in Gurugram, India, who builds AI products, from the model to the hardware: fine-tuned models, AI agents that use real phones and computers, and the backends, apps and firmware around them. Maintainer of the open-source Optics Framework, and BITS Pilani class of 2027. Earlier: Mozark.AI, Goldman Sachs, London School of Economics, Franklin Templeton and FourKites.
 
 This is the official website of Chinmay Jha. Other people have the same name: this one is `chinmayajha` on GitHub, LinkedIn and dev.to, and `peakchinmayism` on X.
 
