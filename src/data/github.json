@@ -1,5 +1,5 @@
 {
-  "pullCount": 72,
+  "pullCount": 88,
   "projects": [
     {
       "repo": "xa11y/xa11y",
@@ -133,6 +133,31 @@
       ]
     },
     {
+      "repo": "ImageMagick/ImageMagick",
+      "pulls": [
+        {
+          "title": "Validate remaining blob size before pixel cache allocation in the SGI, PCX and RLA readers",
+          "url": "https://github.com/ImageMagick/ImageMagick/pull/9274"
+        },
+        {
+          "title": "Validate remaining blob size before pixel cache allocation in the PALM and DPX readers",
+          "url": "https://github.com/ImageMagick/ImageMagick/pull/9268"
+        },
+        {
+          "title": "Validate remaining blob size before pixel cache allocation in eight readers",
+          "url": "https://github.com/ImageMagick/ImageMagick/pull/9267"
+        },
+        {
+          "title": "Guard integer overflows in SCT, SUN, and IPL reader size checks",
+          "url": "https://github.com/ImageMagick/ImageMagick/pull/9266"
+        },
+        {
+          "title": "Speed up convolution of images without alpha",
+          "url": "https://github.com/ImageMagick/ImageMagick/pull/9260"
+        }
+      ]
+    },
+    {
       "repo": "appium/appium-android",
       "pulls": [
         {
@@ -198,6 +223,10 @@
     {
       "repo": "appium/appium-ios",
       "pulls": [
+        {
+          "title": "fix(webdriveragent): wait for a rotation that starts late",
+          "url": "https://github.com/appium/appium-ios/pull/358"
+        },
         {
           "title": "fix(remote-debugger): ignore unrelated apps connecting during selectApp",
           "url": "https://github.com/appium/appium-ios/pull/172"
@@ -287,6 +316,15 @@
       ]
     },
     {
+      "repo": "airbnb/lottie-ios",
+      "pulls": [
+        {
+          "title": "Add support for repeaters to the Main Thread rendering engine",
+          "url": "https://github.com/airbnb/lottie-ios/pull/2729"
+        }
+      ]
+    },
+    {
       "repo": "antlr/grammars-v4",
       "pulls": [
         {
@@ -350,6 +388,15 @@
       ]
     },
     {
+      "repo": "dexidp/dex",
+      "pulls": [
+        {
+          "title": "feat(server): start the client's login after an unsolicited SAML response",
+          "url": "https://github.com/dexidp/dex/pull/5337"
+        }
+      ]
+    },
+    {
       "repo": "ebitengine/purego",
       "pulls": [
         {
@@ -386,6 +433,15 @@
       ]
     },
     {
+      "repo": "ianstormtaylor/slate",
+      "pulls": [
+        {
+          "title": "Skip dirty paths that an operation does not move",
+          "url": "https://github.com/ianstormtaylor/slate/pull/6470"
+        }
+      ]
+    },
+    {
       "repo": "jestjs/jest",
       "pulls": [
         {
@@ -395,11 +451,38 @@
       ]
     },
     {
+      "repo": "jimp-dev/jimp",
+      "pulls": [
+        {
+          "title": "Make pixelate, convolute and convolution much faster",
+          "url": "https://github.com/jimp-dev/jimp/pull/1606"
+        }
+      ]
+    },
+    {
       "repo": "JSQLParser/JSqlParser",
       "pulls": [
         {
           "title": "feat: parse SQLite WITHOUT ROWID and STRICT table options",
           "url": "https://github.com/JSQLParser/JSqlParser/pull/2903"
+        }
+      ]
+    },
+    {
+      "repo": "katspaugh/wavesurfer.js",
+      "pulls": [
+        {
+          "title": "feat(Colorize): add a plugin that colors the waveform by the frequency of the sound",
+          "url": "https://github.com/katspaugh/wavesurfer.js/pull/4531"
+        }
+      ]
+    },
+    {
+      "repo": "nestjs/nest",
+      "pulls": [
+        {
+          "title": "fix(core): drop a failed route's content headers before filters",
+          "url": "https://github.com/nestjs/nest/pull/19030"
         }
       ]
     },
@@ -427,6 +510,42 @@
         {
           "title": "fix(version): do not crash on prerelease bump of a dev release",
           "url": "https://github.com/python-poetry/poetry/pull/11217"
+        }
+      ]
+    },
+    {
+      "repo": "sqldef/sqldef",
+      "pulls": [
+        {
+          "title": "psqldef: parse named and DEFERRABLE column-level UNIQUE constraints",
+          "url": "https://github.com/sqldef/sqldef/pull/1440"
+        }
+      ]
+    },
+    {
+      "repo": "sqlitebrowser/sqlitebrowser",
+      "pulls": [
+        {
+          "title": "Make copying many cells faster",
+          "url": "https://github.com/sqlitebrowser/sqlitebrowser/pull/4309"
+        }
+      ]
+    },
+    {
+      "repo": "valyala/fasthttp",
+      "pulls": [
+        {
+          "title": "docs(server): show how to limit the number of form fields in PostArgs",
+          "url": "https://github.com/valyala/fasthttp/pull/2781"
+        }
+      ]
+    },
+    {
+      "repo": "yaml/go-yaml",
+      "pulls": [
+        {
+          "title": "End block scalars at document markers",
+          "url": "https://github.com/yaml/go-yaml/pull/495"
         }
       ]
     },
