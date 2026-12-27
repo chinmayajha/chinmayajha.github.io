@@ -1,0 +1,108 @@
+{
+  "$schema": "https://fundingjson.org/schema/v1.1.1.json",
+  "version": "v1.1.1",
+  "entity": {
+    "type": "individual",
+    "role": "contributor",
+    "name": "Chinmay Jha",
+    "email": "chinmayajha@gmail.com",
+    "description": "I am a software developer from India. I find and repair faults in open source tools, mostly in test automation for mobile and desktop apps. More than 80 of my pull requests are merged in more than 35 open source projects, almost all of them since October 2026. The list is at https://chinmayjha.com/open-source Eight examples: (1) Appium for iOS: a screen rotation that starts late no longer fails, https://github.com/appium/appium-ios/pull/358 (2) Appium for iOS: other apps that connect no longer stop the search for a web view, https://github.com/appium/appium-ios/pull/172 (3) Appium for Android: the list of web views takes 0.25 s or less instead of 2.2 s when an app in the background is frozen, https://github.com/appium/appium-android/pull/88 (4) Appium for Android: a Chrome test gets the driver that fits the installed Chrome, https://github.com/appium/appium-android/pull/44 (5) xa11y: automated typing on Linux Wayland is correct on French and German keyboards, https://github.com/xa11y/xa11y/pull/753 (6) Jest: a crash after the cleanup of global values is gone, https://github.com/jestjs/jest/pull/16550 (7) Lottie for iOS: the main thread engine draws repeaters, https://github.com/airbnb/lottie-ios/pull/2729 (8) ImageMagick: faster convolution of images without alpha, https://github.com/ImageMagick/ImageMagick/pull/9260 I do this work in my free time, next to my job. I finish my degree at BITS Pilani in 2027.",
+    "webpageUrl": {
+      "url": "https://github.com/chinmayajha"
+    }
+  },
+  "projects": [
+    {
+      "guid": "appium-drivers",
+      "name": "Appium drivers (contributor)",
+      "description": "Appium is an open source tool for automated tests of mobile and desktop apps. I am a contributor, not a maintainer. I do not speak for the project or collect money for it: the grant pays for my time. The goal of the three months: the same test does the same thing on each system. 8 of my fixes in the Android and iOS parts are merged. These six are open and not merged yet: two fingers in the Espresso driver, https://github.com/appium/appium-espresso-driver/pull/1310 alerts without a title on Android, https://github.com/appium/appium-android/pull/287 an extra touch on iOS, https://github.com/appium/appium-ios/pull/360 a tap followed by typing on iOS, https://github.com/appium/appium-xcuitest-driver/pull/3220 slow session starts on the Mac, https://github.com/appium/appium-mac2-driver/pull/487 a server crash on Windows, https://github.com/appium/appium-wincore-driver/pull/189 I use a first version of the gesture tests from month 1 for this work. It is not public yet. The Appium maintainers decide what is merged, so I do not promise merges. I promise the public tests, the results, and a fix or a clear report for each fault. I also write a short update on the FOSS United forum after each month.",
+      "webpageUrl": {
+        "url": "https://github.com/appium/appium"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/appium/appium"
+      },
+      "licenses": [
+        "spdx:Apache-2.0"
+      ],
+      "tags": [
+        "testing",
+        "test-automation",
+        "mobile",
+        "android",
+        "ios",
+        "developer-tools"
+      ]
+    },
+    {
+      "guid": "appium-xa11y-driver",
+      "name": "appium-xa11y-driver (author)",
+      "description": "My own Appium driver for desktop apps on macOS, Linux and Windows (on Windows I tested it only on Windows Server 2022). It reads the accessibility tree of the system through the open source library xa11y, where 16 of my pull requests are merged. It is on npm since November 2026, with about 1,000 downloads in the last month.",
+      "webpageUrl": {
+        "url": "https://github.com/chinmayajha/appium-xa11y-driver"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/chinmayajha/appium-xa11y-driver"
+      },
+      "licenses": [
+        "spdx:MIT"
+      ],
+      "tags": [
+        "testing",
+        "test-automation",
+        "accessibility",
+        "macos",
+        "linux",
+        "windows"
+      ]
+    }
+  ],
+  "funding": {
+    "channels": [
+      {
+        "guid": "bank",
+        "type": "bank",
+        "address": "",
+        "description": "Transfer to an Indian bank account. I send the details by email."
+      }
+    ],
+    "plans": [
+      {
+        "guid": "month-1-gestures",
+        "status": "active",
+        "name": "Month 1 of 3: gestures on Android and iOS",
+        "description": "Part 1 of one fellowship: 3 months, part-time, INR 75,000 in total. I publish an open source test kit: an app that logs each touch, and at least 40 gestures (two fingers, pinch, swipe with a pause, tap and then type). I run it on Android 16 and 17 with both Android drivers, and on iOS 26 and 27. Done when the kit and a result table for each version are public, and each wrong result is in an issue or a pull request with the steps to repeat it.",
+        "amount": 25000,
+        "currency": "INR",
+        "frequency": "one-time",
+        "channels": [
+          "bank"
+        ]
+      },
+      {
+        "guid": "month-2-sessions",
+        "status": "active",
+        "name": "Month 2 of 3: sessions on Mac and Windows",
+        "description": "Part 2 of the same fellowship. I add scripts for the Mac and Windows drivers. They start and stop many sessions one after the other with different options, and they end the helper program of the driver during a test. Done when the scripts run in public on GitHub Actions, the result table is public, and each fault is in an issue or a pull request.",
+        "amount": 25000,
+        "currency": "INR",
+        "frequency": "one-time",
+        "channels": [
+          "bank"
+        ]
+      },
+      {
+        "guid": "month-3-old-reports",
+        "status": "active",
+        "name": "Month 3 of 3: old iOS reports and a second run",
+        "description": "Part 3 of the same fellowship. Two reports about swipes on iOS are open since 2024 and 2025: numbers 924 and 999 in https://github.com/appium/WebDriverAgent/issues I repeat both on iOS 27. I also run all tests of month 1 and 2 again with the newest drivers. Done when both reports have a public answer with the cause, a fix, or the proof that the fault is gone, and a table of what changed and a guide for the test kit are public.",
+        "amount": 25000,
+        "currency": "INR",
+        "frequency": "one-time",
+        "channels": [
+          "bank"
+        ]
+      }
+    ]
+  }
+}
