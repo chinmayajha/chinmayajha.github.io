@@ -27,7 +27,7 @@ When an app changes, software can no longer find its buttons. Chinmay Jha fine-t
 
 ## airhand
 
-With airhand, code can type and click on a phone, computer or TV, with nothing installed on it. Chinmay Jha wrote the Python library, and the C firmware that turns an ESP32 board into a Bluetooth keyboard and mouse.
+With airhand, code can type, tap and swipe on any phone, computer or TV, with nothing installed on it. Chinmay Jha wrote the Python library, and the C firmware that turns an ESP32 board into a Bluetooth keyboard, mouse and touchscreen. People have downloaded it more than 12,000 times since November 2026.
 
 - Install: `pip install airhand`
 - Package: [pypi.org/project/airhand](https://pypi.org/project/airhand/)
