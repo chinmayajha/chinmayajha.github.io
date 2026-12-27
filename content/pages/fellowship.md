@@ -14,6 +14,13 @@ The same test should do the same thing on every phone and every desktop. With Ap
 
 I work on it part-time, for INR 25,000 a month. That's INR 75,000 in total, with an update on the FOSS United forum each month.
 
+## What I've built
+
+- [Optics Framework](https://optics-framework.org) tests real apps the way a person uses them, on Android, iOS, web, desktop and TV. I'm one of the maintainers. I've written more than 1,000 commits since April, about two of every three, and 300 of my pull requests are merged. [Try it in your browser](https://optics-framework.org/playground).
+- [airhand](https://github.com/chinmayajha/airhand) lets Python type, tap and swipe on any phone, computer or TV over Bluetooth. I wrote the library, and the C firmware for its ESP32 board. It has more than 12,000 downloads since November.
+- [appium-xa11y-driver](https://chinmayajha.github.io/appium-xa11y-driver/) brings Appium to native desktop apps on macOS, Linux and Windows.
+- [qwen-self-heal](https://chinmayajha.github.io/qwen-self-heal/) is a small AI model that finds buttons again after an app changes. On a real phone it recovered 113 of 114.
+
 ## What I've fixed in Appium
 
 - Finding the web views of an app on Android took 2.2 seconds when another app was frozen. [Now it takes 0.25](https://github.com/appium/appium-android/pull/88).
@@ -22,12 +29,6 @@ I work on it part-time, for INR 25,000 a month. That's INR 75,000 in total, with
 - Other apps that connect [no longer stop the search for a web view on iOS](https://github.com/appium/appium-ios/pull/172).
 
 Eight fixes are merged, and six more are in review.
-
-## What I've built
-
-- [airhand](https://github.com/chinmayajha/airhand) lets Python type, tap and swipe on any phone, computer or TV over Bluetooth. I wrote the library, and the C firmware for its ESP32 board. It has more than 12,000 downloads since November.
-- [appium-xa11y-driver](https://chinmayajha.github.io/appium-xa11y-driver/) brings Appium to native desktop apps on macOS, Linux and Windows.
-- [qwen-self-heal](https://chinmayajha.github.io/qwen-self-heal/) is a small AI model that finds buttons again after an app changes. On a real phone it recovered 113 of 114.
 
 ## Where else my code runs
 

@@ -6,12 +6,34 @@
     "role": "maintainer",
     "name": "Chinmay Jha",
     "email": "chinmayajha@gmail.com",
-    "description": "I fix the open source tools that developers use every day. My code is merged in NestJS, Jest, pnpm, Poetry, Slate, Yarn, Lottie, ImageMagick and Appium: more than 80 pull requests in about 40 projects. I build my own tools too. airhand, downloaded more than 12,000 times since November, turns a small ESP32 board into a Bluetooth keyboard, mouse and touchscreen for any phone or TV. appium-xa11y-driver brings Appium to native desktop apps. And I trained a small AI model that finds buttons again after an app changes: on a real phone it recovered 113 of 114. I study electronics and economics at BITS Pilani, class of 2027. Now I want to spend three months making Appium behave the same on every phone and desktop.",
+    "description": "I'm a maintainer of Optics Framework, an open source tool that tests real apps on phones, browsers, desktops and TVs. I've written more than 1,000 commits there since April, about two of every three. I also fix the tools that other developers use every day: my code is merged in NestJS, Jest, pnpm, Poetry, Slate, Yarn, Lottie, ImageMagick and Appium, with more than 80 pull requests in about 40 projects. And I build my own. airhand, downloaded more than 12,000 times since November, turns a small ESP32 board into a Bluetooth keyboard, mouse and touchscreen for any phone or TV. appium-xa11y-driver brings Appium to native desktop apps. And I trained a small AI model that finds buttons again after an app changes: on a real phone it recovered 113 of 114. I study electronics and economics at BITS Pilani, class of 2027. Now I want to spend three months making Appium behave the same on every phone and desktop.",
     "webpageUrl": {
       "url": "https://chinmayjha.com/fellowship"
     }
   },
   "projects": [
+    {
+      "guid": "optics-framework",
+      "name": "Optics Framework",
+      "description": "Optics tests real apps the way a person uses them, on Android, iOS, web, desktop and TV. You can write a test in a spreadsheet, record it on the device, or describe it in plain English. Optics knows several ways to find each button, so when an app changes and one way breaks, the next one takes over and the test keeps running. I'm one of the maintainers, and it's the project I've put the most into: more than 1,000 commits since April, about two of every three, and 300 merged pull requests. It has more than 600 stars on GitHub, and you can try it in your browser without installing anything.",
+      "webpageUrl": {
+        "url": "https://optics-framework.org"
+      },
+      "repositoryUrl": {
+        "url": "https://pypi.org/project/optics-framework/"
+      },
+      "licenses": [
+        "spdx:Apache-2.0"
+      ],
+      "tags": [
+        "testing",
+        "automation",
+        "android",
+        "ios",
+        "web",
+        "desktop"
+      ]
+    },
     {
       "guid": "appium-drivers",
       "name": "My work on Appium",
