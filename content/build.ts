@@ -8,7 +8,7 @@ import github from '../src/data/github.json' with { type: 'json' };
 
 const SITE = 'https://chinmayjha.com';
 const PERSON = `${SITE}/#person`;
-const ORDER = ['about', 'projects', 'open-source', 'contact', 'agents', 'privacy'];
+const ORDER = ['about', 'projects', 'open-source', 'contact', 'fellowship', 'agents', 'privacy'];
 const NAV: Record<string, string> = { about: 'About', projects: 'Projects', 'open-source': 'Open source', contact: 'Contact' };
 const TYPES: Record<string, string> = { about: 'AboutPage', contact: 'ContactPage', projects: 'CollectionPage', 'open-source': 'CollectionPage' };
 

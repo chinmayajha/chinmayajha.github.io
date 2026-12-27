@@ -3,21 +3,21 @@
   "version": "v1.1.1",
   "entity": {
     "type": "individual",
-    "role": "contributor",
+    "role": "maintainer",
     "name": "Chinmay Jha",
     "email": "chinmayajha@gmail.com",
-    "description": "I am a software developer from India. I find and repair faults in open source tools, mostly in test automation for mobile and desktop apps. More than 80 of my pull requests are merged in more than 35 open source projects, almost all of them since October 2026. The list is at https://chinmayjha.com/open-source Eight examples: (1) Appium for iOS: a screen rotation that starts late no longer fails, https://github.com/appium/appium-ios/pull/358 (2) Appium for iOS: other apps that connect no longer stop the search for a web view, https://github.com/appium/appium-ios/pull/172 (3) Appium for Android: the list of web views takes 0.25 s or less instead of 2.2 s when an app in the background is frozen, https://github.com/appium/appium-android/pull/88 (4) Appium for Android: a Chrome test gets the driver that fits the installed Chrome, https://github.com/appium/appium-android/pull/44 (5) xa11y: automated typing on Linux Wayland is correct on French and German keyboards, https://github.com/xa11y/xa11y/pull/753 (6) Jest: a crash after the cleanup of global values is gone, https://github.com/jestjs/jest/pull/16550 (7) Lottie for iOS: the main thread engine draws repeaters, https://github.com/airbnb/lottie-ios/pull/2729 (8) ImageMagick: faster convolution of images without alpha, https://github.com/ImageMagick/ImageMagick/pull/9260 I do this work in my free time, next to my job. I finish my degree at BITS Pilani in 2027.",
+    "description": "I fix the open source tools that developers use every day. My code is merged in NestJS, Jest, pnpm, Poetry, Slate, Yarn, Lottie, ImageMagick and Appium: more than 80 pull requests in about 40 projects. I build my own tools too. airhand, downloaded more than 12,000 times since November, turns a small ESP32 board into a Bluetooth keyboard, mouse and touchscreen for any phone or TV. appium-xa11y-driver brings Appium to native desktop apps. And I trained a small AI model that finds buttons again after an app changes: on a real phone it recovered 113 of 114. I study electronics and economics at BITS Pilani, class of 2027. Now I want to spend three months making Appium behave the same on every phone and desktop.",
     "webpageUrl": {
-      "url": "https://github.com/chinmayajha"
+      "url": "https://chinmayjha.com/fellowship"
     }
   },
   "projects": [
     {
       "guid": "appium-drivers",
-      "name": "Appium drivers (contributor)",
-      "description": "Appium is an open source tool for automated tests of mobile and desktop apps. I am a contributor, not a maintainer. I do not speak for the project or collect money for it: the grant pays for my time. The goal of the three months: the same test does the same thing on each system. 8 of my fixes in the Android and iOS parts are merged. These six are open and not merged yet: two fingers in the Espresso driver, https://github.com/appium/appium-espresso-driver/pull/1310 alerts without a title on Android, https://github.com/appium/appium-android/pull/287 an extra touch on iOS, https://github.com/appium/appium-ios/pull/360 a tap followed by typing on iOS, https://github.com/appium/appium-xcuitest-driver/pull/3220 slow session starts on the Mac, https://github.com/appium/appium-mac2-driver/pull/487 a server crash on Windows, https://github.com/appium/appium-wincore-driver/pull/189 I use a first version of the gesture tests from month 1 for this work. It is not public yet. The Appium maintainers decide what is merged, so I do not promise merges. I promise the public tests, the results, and a fix or a clear report for each fault. I also write a short update on the FOSS United forum after each month.",
+      "name": "My work on Appium",
+      "description": "Appium is the open source tool that drives real phone and desktop apps for testing, with 22,000 stars on GitHub. Too often, the same test passes on one phone and fails on the next, and it can take a day to find out that the tool was wrong and not the app. I've been fixing that. Finding the web views of an app took 2.2 seconds when another app was frozen in the background, and now takes 0.25. Screen rotations that start late no longer fail on iOS. Chrome tests on Android now get the driver that fits the installed Chrome. Eight fixes are in, and six more are in review, from two-finger gestures on Android to a server crash on Windows. This fellowship gives me the time to stop fixing one bug at a time and test every platform properly.",
       "webpageUrl": {
-        "url": "https://github.com/appium/appium"
+        "url": "https://chinmayjha.com/fellowship"
       },
       "repositoryUrl": {
         "url": "https://github.com/appium/appium"
@@ -27,7 +27,6 @@
       ],
       "tags": [
         "testing",
-        "test-automation",
         "mobile",
         "android",
         "ios",
@@ -36,10 +35,10 @@
     },
     {
       "guid": "appium-xa11y-driver",
-      "name": "appium-xa11y-driver (author)",
-      "description": "My own Appium driver for desktop apps on macOS, Linux and Windows (on Windows I tested it only on Windows Server 2022). It reads the accessibility tree of the system through the open source library xa11y, where 16 of my pull requests are merged. It is on npm since November 2026, with about 1,000 downloads in the last month.",
+      "name": "appium-xa11y-driver",
+      "description": "One Appium driver for native desktop apps on macOS, Linux and Windows. A test finds the Save button by its name, through the same accessibility layer that screen readers use, and not by its position on the screen. I wrote it on top of xa11y, a Rust library where 16 of my pull requests are merged. One of them made typing correct on French and German keyboards on Linux.",
       "webpageUrl": {
-        "url": "https://github.com/chinmayajha/appium-xa11y-driver"
+        "url": "https://chinmayajha.github.io/appium-xa11y-driver/"
       },
       "repositoryUrl": {
         "url": "https://github.com/chinmayajha/appium-xa11y-driver"
@@ -49,11 +48,53 @@
       ],
       "tags": [
         "testing",
-        "test-automation",
         "accessibility",
+        "desktop",
         "macos",
         "linux",
         "windows"
+      ]
+    },
+    {
+      "guid": "airhand",
+      "name": "airhand",
+      "description": "Plug an ESP32 board into your computer, and Python can type, tap and swipe on any phone, tablet, computer or TV over Bluetooth. Nothing is installed on the device, so it also works where normal test tools can't get in. It carries sound both ways, so a script can listen to a call or speak into the phone's microphone. I wrote the Python library and the C firmware for the board. People have downloaded it more than 12,000 times since November.",
+      "webpageUrl": {
+        "url": "https://pypi.org/project/airhand/"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/chinmayajha/airhand"
+      },
+      "licenses": [
+        "spdx:Apache-2.0"
+      ],
+      "tags": [
+        "hardware",
+        "esp32",
+        "bluetooth",
+        "python",
+        "automation"
+      ]
+    },
+    {
+      "guid": "qwen-self-heal",
+      "name": "qwen-self-heal",
+      "description": "When an app changes, its tests break because they can't find the buttons any more. I trained Qwen3.5-2B, a model small enough for one GPU, to find them again. On a real phone it recovered 113 of 114. I also measured it on 96 Android and iOS apps that it had not seen in training: it finds 98.6% of the buttons by name and 84.9% from their purpose alone. The code and all results are public.",
+      "webpageUrl": {
+        "url": "https://chinmayajha.github.io/qwen-self-heal/"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/chinmayajha/qwen-self-heal"
+      },
+      "licenses": [
+        "spdx:Apache-2.0"
+      ],
+      "tags": [
+        "ai",
+        "machine-learning",
+        "testing",
+        "android",
+        "ios"
       ]
     }
   ],
@@ -63,15 +104,15 @@
         "guid": "bank",
         "type": "bank",
         "address": "",
-        "description": "Transfer to an Indian bank account. I send the details by email."
+        "description": "Transfer to an Indian bank account. I'll send the details by email."
       }
     ],
     "plans": [
       {
         "guid": "month-1-gestures",
         "status": "active",
-        "name": "Month 1 of 3: gestures on Android and iOS",
-        "description": "Part 1 of one fellowship: 3 months, part-time, INR 75,000 in total. I publish an open source test kit: an app that logs each touch, and at least 40 gestures (two fingers, pinch, swipe with a pause, tap and then type). I run it on Android 16 and 17 with both Android drivers, and on iOS 26 and 27. Done when the kit and a result table for each version are public, and each wrong result is in an issue or a pull request with the steps to repeat it.",
+        "name": "Month 1: gestures on every phone",
+        "description": "I publish an open test kit: an app that records every touch, and at least 40 gestures to try on it, such as pinch, two-finger scroll, and tap then type. I run it on Android 16 and 17 and on iOS 26 and 27. You get the kit, a public table of what works and what fails, and an issue or a fix for each failure. This is part one of a three-month, part-time fellowship: INR 75,000 in total, with a short update on your forum each month.",
         "amount": 25000,
         "currency": "INR",
         "frequency": "one-time",
@@ -82,8 +123,8 @@
       {
         "guid": "month-2-sessions",
         "status": "active",
-        "name": "Month 2 of 3: sessions on Mac and Windows",
-        "description": "Part 2 of the same fellowship. I add scripts for the Mac and Windows drivers. They start and stop many sessions one after the other with different options, and they end the helper program of the driver during a test. Done when the scripts run in public on GitHub Actions, the result table is public, and each fault is in an issue or a pull request.",
+        "name": "Month 2: Mac and Windows",
+        "description": "The desktop drivers get the same treatment. My scripts start and stop session after session with different settings, and kill the driver's helper program in the middle of a test to see if it recovers. Everything runs in public on GitHub Actions, so anyone can check the results or run them again. Each fault becomes an issue or a pull request.",
         "amount": 25000,
         "currency": "INR",
         "frequency": "one-time",
@@ -94,8 +135,8 @@
       {
         "guid": "month-3-old-reports",
         "status": "active",
-        "name": "Month 3 of 3: old iOS reports and a second run",
-        "description": "Part 3 of the same fellowship. Two reports about swipes on iOS are open since 2024 and 2025: numbers 924 and 999 in https://github.com/appium/WebDriverAgent/issues I repeat both on iOS 27. I also run all tests of month 1 and 2 again with the newest drivers. Done when both reports have a public answer with the cause, a fix, or the proof that the fault is gone, and a table of what changed and a guide for the test kit are public.",
+        "name": "Month 3: old bugs, and everything again",
+        "description": "Two touch bugs on iOS have been open since 2024 and 2025 (WebDriverAgent 924 and 999). I repeat both on iOS 27 and give each one a real answer: the cause, a fix, or proof that it's gone. Then I run all the tests again on the newest drivers, publish what changed, and write a guide so that other people can use the kit.",
         "amount": 25000,
         "currency": "INR",
         "frequency": "one-time",
