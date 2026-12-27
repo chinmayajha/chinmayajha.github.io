@@ -162,15 +162,12 @@ export default {
         return new Response(null, { status: 503 });
       });
     }
-    if (/^\/stats(\/|$|\.html$)/.test(url.pathname) && url.protocol === 'http:' && url.hostname.endsWith('chinmayjha.com')) {
+    if (url.hostname === 'www.chinmayjha.com' || (url.hostname === 'chinmayjha.com' && url.protocol === 'http:')) {
       url.protocol = 'https:';
-      return Response.redirect(url.href, 301);
+      url.hostname = 'chinmayjha.com';
+      return Response.redirect(url.href, 308);
     }
     if (url.pathname.startsWith('/stats/')) return stats(request, env, url);
-    if (url.hostname === 'www.chinmayjha.com') {
-      url.hostname = 'chinmayjha.com';
-      return Response.redirect(url.href, 301);
-    }
     const { response, path } = await answer(request, env, url);
     if (url.pathname !== '/stats') {
       context.waitUntil(logHit(request, env, path, response.status).catch((error) => console.error(error)));

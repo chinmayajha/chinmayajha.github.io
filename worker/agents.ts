@@ -61,7 +61,7 @@ export async function answerSearch(request: Request, env: Env, url: URL) {
   const query = url.searchParams.get('q')?.trim().slice(0, 200);
   if (!query) return problem(400, 'missing_query', 'Add the words to look for, for example ?q=mcp+server');
   const results = await search(env, query);
-  const headers = { 'access-control-allow-origin': '*', 'cache-control': 'public, max-age=300', vary: 'Accept', 'accept-query': 'text/markdown, application/json' };
+  const headers = { 'access-control-allow-origin': '*', 'cache-control': 'public, max-age=300', vary: 'Accept', 'accept-query': 'text/markdown, application/json', 'x-robots-tag': 'noindex' };
   if (request.headers.get('accept')?.includes('application/json')) return Response.json({ results }, { headers });
   const body = results.map(({ title, url, text }) => `## [${title}](${url})\n\n${text.replace(/^##? .*\n+/, '')}`).join('\n\n') || `Nothing matches. All pages: ${SITE}/llms.txt`;
   return new Response(`# Search results\n\n${body}\n`, { headers: { ...headers, 'content-type': 'text/markdown; charset=utf-8' } });
