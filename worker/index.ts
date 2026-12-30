@@ -22,6 +22,8 @@ interface Batch {
 }
 
 const OLD_SITE = 'https://chinmayajha.github.io';
+const BOOKMARKS_UPSTREAM = 'https://chinmayajha.github.io/bookmarks-vault/';
+const BOOKMARKS_PREFIX = '/bookmarks';
 const MAX_BODY = 65_536;
 const MAX_EVENTS = 300;
 const MAX_DATA = 1500;
@@ -152,6 +154,47 @@ async function answer(request: Request, env: Env, url: URL) {
   return { response: url.pathname === '/mcp' ? await answerMcp(request, env) : await answerSearch(request, env, url), path };
 }
 
+async function proxyBookmarks(request: Request, url: URL) {
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    return new Response(null, { status: 405, headers: { allow: 'GET, HEAD' } });
+  }
+  if (url.pathname === BOOKMARKS_PREFIX) {
+    const dest = new URL(url.href);
+    dest.pathname = `${BOOKMARKS_PREFIX}/`;
+    return Response.redirect(dest.href, 308);
+  }
+  const rest = url.pathname.slice(`${BOOKMARKS_PREFIX}/`.length);
+  const target = new URL(rest + url.search, BOOKMARKS_UPSTREAM);
+  if (!target.href.startsWith(BOOKMARKS_UPSTREAM)) {
+    return new Response(null, { status: 400 });
+  }
+  const upstream = await fetch(target.href, {
+    method: request.method,
+    headers: {
+      accept: request.headers.get('accept') ?? '*/*',
+      'user-agent': request.headers.get('user-agent') ?? 'chinmayjha-bookmarks-proxy',
+    },
+    redirect: 'manual',
+    cf: { cacheTtl: 300, cacheEverything: true },
+  });
+  const headers = new Headers();
+  for (const name of ['content-type', 'etag', 'last-modified', 'cache-control']) {
+    const value = upstream.headers.get(name);
+    if (value) headers.set(name, value);
+  }
+  const location = upstream.headers.get('location');
+  if (location) {
+    headers.set('location', location.startsWith(BOOKMARKS_UPSTREAM)
+      ? `${BOOKMARKS_PREFIX}/${location.slice(BOOKMARKS_UPSTREAM.length)}`
+      : location);
+  }
+  if (/\.(json|md)$/.test(url.pathname)) headers.set('access-control-allow-origin', '*');
+  return new Response(request.method === 'HEAD' ? null : upstream.body, {
+    status: upstream.status,
+    headers,
+  });
+}
+
 export default {
   async fetch(request, env, context) {
     const url = new URL(request.url);
@@ -166,6 +209,13 @@ export default {
       url.protocol = 'https:';
       url.hostname = 'chinmayjha.com';
       return Response.redirect(url.href, 308);
+    }
+    if (url.pathname === BOOKMARKS_PREFIX || url.pathname.startsWith(`${BOOKMARKS_PREFIX}/`)) {
+      const response = await proxyBookmarks(request, url);
+      if (url.pathname === BOOKMARKS_PREFIX || url.pathname === `${BOOKMARKS_PREFIX}/` || url.pathname.endsWith('.html')) {
+        context.waitUntil(logHit(request, env, url.pathname, response.status).catch((error) => console.error(error)));
+      }
+      return response;
     }
     if (url.pathname.startsWith('/stats/')) return stats(request, env, url);
     const { response, path } = await answer(request, env, url);
